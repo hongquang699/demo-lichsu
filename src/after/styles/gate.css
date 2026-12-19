@@ -17,6 +17,8 @@
 
 .ap .ap-panel {
   grid-row: 1;
+  align-self: start;
+  margin-top: -12px; /* nẹp vàng phía trên khuất sau mép khắc, như liễn treo từ trên xuống */
   text-indent: 0;
 }
 
@@ -52,7 +54,7 @@
 }
 
 .ap-gate.is-in .ap-panel__board {
-  clip-path: inset(0);
+  clip-path: inset(12px 0 0);
 }
 
 .ap-gate__text {

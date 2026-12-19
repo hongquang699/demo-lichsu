@@ -1,8 +1,9 @@
-/* ----- Lời bạt trên thảm hoa rụng ----- */
+/* ----- Lời bạt: bình minh trên sân trường, sau cảnh đêm của cuốn sách ----- */
 .ap-close {
-  padding-top: clamp(80px, 10vw, 160px);
+  --art: max(100vw, 760px); /* bề ngang tranh; màn hẹp thì cắt bớt hai bên */
+  --tree: calc(var(--art) * 0.36);
+  padding: clamp(80px, 9vw, 150px) 0 calc(var(--art) * 0.31);
   text-align: center;
-  overflow: hidden;
 }
 
 .ap .ap-close p {
@@ -13,22 +14,15 @@
 }
 
 .ap .ap-close .ap-close__big {
-  max-width: 17em;
-  margin-bottom: 0.6em;
+  max-width: 14em;
+  margin-bottom: 0.55em;
   font-family: var(--ap-display);
-  font-size: clamp(34px, 4.6vw, 72px);
-  line-height: 1.2;
+  font-size: clamp(38px, 6vw, 96px);
+  line-height: 1.14;
   text-wrap: balance;
 }
 
 .ap .ap-close .ap-close__by {
   margin-top: 1.6em;
   font-style: italic;
-}
-
-.ap-close img {
-  width: max(100%, 1100px);
-  height: auto;
-  margin: clamp(24px, 4vw, 64px) 0 0 50%;
-  transform: translateX(-50%);
 }

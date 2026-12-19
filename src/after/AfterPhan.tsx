@@ -1,7 +1,7 @@
 import { useRef, type CSSProperties } from 'react';
 import { useInView } from '../history/hooks';
 import { FilmRoll } from './FilmRoll';
-import { DayScene, NightScene } from './Scenes';
+import { DawnScene, DayScene, NightScene } from './Scenes';
 import { art, LITE } from './shared';
 import { StoryBook } from './StoryBook';
 import { useAutoScroll } from './useAutoScroll';
@@ -128,7 +128,7 @@ export function AfterPhan() {
         <div className="ap-night__intro">
           <h2>
             Sau khi rời mái trường, dẫu tất bật và bộn bề với muôn vàn trải nghiệm sống, dường như mỗi Phanner vẫn luôn cất
-            giấu một khoảng trời dành riêng cho Phan, cho ký ức về tuổi 17 đầy lưu luyến.
+            giấu <em>một khoảng trời dành riêng cho Phan</em>, cho ký ức về tuổi 17 đầy lưu luyến.
           </h2>
           <div>
             <p>
@@ -145,6 +145,7 @@ export function AfterPhan() {
       </section>
 
       <footer className="ap-close">
+        <DawnScene />
         <p className="ap-close__big">Thanh xuân có thể khép lại, nhưng hành trình thì vẫn tiếp tục.</p>
         <p>
           Dù bạn đi đâu, làm gì, Phan Bội Châu vẫn luôn là một phần thanh xuân không thể quên. Hãy cùng nhau viết tiếp
@@ -152,7 +153,6 @@ export function AfterPhan() {
         </p>
         <p>Cảm ơn bạn, vì đã luôn là một phần của Phan Bội Châu.</p>
         <p className="ap-close__by">Nguyễn Yến Nhi – C1K49</p>
-        <img src={art('tham-hoa.webp')} alt="" width={2000} height={420} loading="lazy" />
       </footer>
     </div>
   );

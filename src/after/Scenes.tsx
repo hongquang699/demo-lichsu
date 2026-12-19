@@ -2,7 +2,7 @@ import type { CSSProperties, ReactNode } from 'react';
 import { useVisible } from '../history/hooks';
 import { art } from './shared';
 
-/* ---------- Chuyển động nền cho mảng vàng (ban ngày) và mảng xanh (ban đêm) ----------
+/* ---------- Chuyển động nền cho mảng vàng (ban ngày), mảng xanh (ban đêm) và phần kết (bình minh) ----------
    Chỉ dịch chuyển, phóng thu và đổi độ mờ. Nhóm nào ra khỏi màn hình thì dừng; đang cuộn nhanh hoặc lật trang sách
    cũng tạm dừng để nhường máy (xem styles/scene.css). */
 
@@ -146,6 +146,27 @@ export function NightScene() {
           <i key={i} className="sc-fly" style={css({ left: `${x}%`, '--y': y, '--t': `${dur}s`, '--d': `${-delay}s` })} />
         ))}
       </Layer>
+    </>
+  );
+}
+
+export function DawnScene() {
+  return (
+    <>
+      <Layer place="bottom">
+        <img className="sc-dawn" src={art('binh-minh.webp')} alt="" loading="lazy" />
+        {['left', 'right'].map((side) => (
+          <div key={side} className={`sc-side sc-side--${side}`}>
+            <div className="sc-tree">
+              <img src={art('cay-than.webp')} alt="" loading="lazy" />
+              <img className="sc-tree__top" src={art('cay-tan.webp')} alt="" loading="lazy" />
+            </div>
+            <img className="sc-grass sc-grass--back" src={art('co.webp')} alt="" loading="lazy" />
+            <img className="sc-grass" src={art('co.webp')} alt="" loading="lazy" />
+          </div>
+        ))}
+      </Layer>
+      <Petals />
     </>
   );
 }

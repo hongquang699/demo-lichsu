@@ -83,6 +83,26 @@
   display: block;
 }
 
+/* Mép mảng màu nham nhở như vết đục trên ván gỗ, thay cho đường cắt thẳng */
+.ap-gate::before,
+.ap-gate::after,
+.ap-night::before,
+.ap-night::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: -1px 0 auto;
+  height: 26px;
+  background: url(/after/mep-giay.svg) repeat-x; /* tô sẵn màu mảng kế bên: dùng mask thì lật sách bị nặng */
+  pointer-events: none;
+}
+
+.ap-gate::after,
+.ap-night::after {
+  inset: auto 0 -1px;
+  transform: scaleY(-1);
+}
+
 .ap-sr {
   position: absolute;
   width: 1px;

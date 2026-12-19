@@ -1,7 +1,8 @@
 /* ---------- Chuyển động nền của mảng vàng và mảng xanh ----------
-   Nằm giữa nền tranh và chữ. --art (bề ngang tranh) lấy từ .ap-gate, .ap-night */
+   Nằm giữa nền tranh và chữ. --art (bề ngang tranh) lấy từ .ap-gate, .ap-night, .ap-close */
 .ap-gate,
-.ap-night {
+.ap-night,
+.ap-close {
   position: relative;
   isolation: isolate;
 }

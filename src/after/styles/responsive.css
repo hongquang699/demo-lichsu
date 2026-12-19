@@ -34,10 +34,6 @@
     margin: 0 calc(var(--ap-gutter) * -1) 8px auto;
   }
 
-  .ap-night__intro h2 {
-    font-size: 24px;
-  }
-
   .ap-night__intro {
     grid-template-columns: 1fr;
     max-width: 600px;
@@ -54,6 +50,35 @@
   .ap-night {
     background-image: url(/after/dem-san-nho.webp), url(/after/dem-troi-nho.webp);
     background-size: 600px auto;
+  }
+
+  /* Bánh phim chỉ ló một nửa, nhường chỗ cho ảnh */
+  .ap .ap-film__reel--banh {
+    width: calc(var(--band) * 1.06);
+    height: calc(var(--band) * 1.06);
+  }
+
+  .ap .ap-film--left .ap-film__reel--banh {
+    left: calc(var(--band) * -0.5);
+  }
+
+  .ap .ap-film--right .ap-film__reel--banh {
+    right: calc(var(--band) * -0.5);
+  }
+
+  .ap.is-lite .ap-film .ap-film__reel--banh {
+    inset: auto;
+    margin-left: calc(var(--band) * -0.5);
+  }
+
+  .ap-spread h2 {
+    text-wrap: pretty;
+  }
+
+  /* Hoa rơi gọn trong lề, không chạm chữ */
+  .sc--left,
+  .sc--right {
+    width: 14px;
   }
 
   /* Chừa chỗ cho nút tự cuộn ở góc phải */
@@ -97,7 +122,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .ap-panel__board {
-    clip-path: none;
+    clip-path: inset(12px 0 0);
     transition: none;
   }
 }

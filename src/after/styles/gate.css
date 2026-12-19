@@ -6,7 +6,7 @@
   align-items: center;
   gap: clamp(28px, 6vw, 120px);
   --art: max(100vw, 1100px); /* bề ngang tranh; màn hẹp thì cắt bớt hai bên */
-  padding: 0 clamp(20px, 8vw, 150px) calc(var(--art) * 0.31);
+  padding: 0 clamp(20px, 8vw, 150px) calc(var(--art) * 0.33);
   /* Ban ngày: cổng trường với những con đường toả đi muôn nẻo, phía trên là mây và tán phượng */
   background:
     url(/after/ngay-san.webp) 50% 100% / var(--art) auto no-repeat,

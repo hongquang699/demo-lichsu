@@ -1,6 +1,7 @@
 import { useRef, type CSSProperties } from 'react';
-import { useInView, useVisible } from '../history/hooks';
+import { useVisible } from '../history/hooks';
 import { FilmRoll } from './FilmRoll';
+import { Panel } from './Panel';
 import { DawnScene, DayScene, NightScene } from './Scenes';
 import { art, LITE } from './shared';
 import { StoryBook } from './StoryBook';
@@ -25,24 +26,9 @@ const PETALS = [
   [88, 8, 16, 11],
 ];
 
-/** Một vế câu đối: mỗi chữ một dòng, buông từ trên xuống. Trình đọc màn hình đọc cả câu liền. */
-function Panel({ line, side }: { line: string; side: 'left' | 'right' }) {
-  return (
-    <p className={`ap-panel ap-panel--${side}`}>
-      <span className="ap-sr">{line}</span>
-      <span className="ap-panel__board" aria-hidden="true">
-        {line.split(' ').map((w, i) => (
-          <span key={i}>{w}</span>
-        ))}
-      </span>
-    </p>
-  );
-}
-
 export function AfterPhan() {
   const rootRef = useRef<HTMLDivElement>(null);
   const [heroRef, heroOn] = useVisible<HTMLElement>(0);
-  const [gateRef, gateSeen] = useInView<HTMLElement>(0.2);
   const atEnd = useFilmScroll(rootRef); // cuộn tới cuối trang thì cất nút cuộn đi
   const [auto, setAuto] = useAutoScroll();
 
@@ -87,11 +73,11 @@ export function AfterPhan() {
 
       <FilmRoll />
 
-      {/* Cổng: hai vế câu đối treo hai bên lời mở */}
-      <section ref={gateRef} className={`ap-gate${gateSeen ? ' is-in' : ''}`}>
+      {/* Cổng: hai cuộn thư câu đối hai bên lời mở */}
+      <section className="ap-gate">
         <DayScene />
-        <Panel line={COUPLET[0]} side="left" />
-        <Panel line={COUPLET[1]} side="right" />
+        <Panel line={COUPLET[0]} side="left" onGrab={() => setAuto(false)} />
+        <Panel line={COUPLET[1]} side="right" onGrab={() => setAuto(false)} />
         <div className="ap-gate__text">
           <h2>Rời mái trường, mỗi bước chân ngả về muôn nẻo.</h2>
           <p>

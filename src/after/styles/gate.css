@@ -1,4 +1,4 @@
-/* ----- Cổng: tường vôi vàng, hai vế câu đối xanh như biển cổng trường ----- */
+/* ----- Cổng: tường vôi vàng, hai vế câu đối trên cuộn thư giấy cũ ----- */
 .ap-gate {
   display: grid;
   grid-template-columns: auto minmax(0, 35em) auto;
@@ -18,7 +18,7 @@
 .ap .ap-panel {
   grid-row: 1;
   align-self: start;
-  margin-top: -12px; /* nẹp vàng phía trên khuất sau mép khắc, như liễn treo từ trên xuống */
+  margin-top: clamp(76px, 8vw, 150px);
   text-indent: 0;
 }
 
@@ -31,30 +31,232 @@
 }
 
 .ap-panel__board {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 3.6em;
-  padding: 1.5em 0 1em;
+  --rod: 4.39em; /* bề ngang trục cuộn, cao 0.82em; thò ra mỗi bên 0.645em */
+  position: relative;
+  display: block;
+  width: 3.1em;
   font-family: var(--ap-display);
   font-size: clamp(34px, 3.5vw, 56px);
   line-height: 1.42;
-  color: var(--ap-gold);
-  background: var(--ap-ink);
-  /* nẹp vàng lùi vào trong mép ván */
-  outline: 2px solid var(--ap-gold);
-  outline-offset: -10px;
-  /* buông xuống như cuộn liễn khi tới nơi */
-  clip-path: inset(0 0 100% 0);
-  transition: clip-path 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+  color: var(--ap-ink);
+  transform-origin: 50% 0;
 }
 
-.ap-panel--right .ap-panel__board {
-  transition-delay: 0.25s;
+.ap-panel__paper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.75em 0 0.8em;
+  background: url(/after/giay-cu.webp) 0 0 / 100% 100%;
+  clip-path: inset(0 0 100%); /* chưa mở: hai trục khép sát nhau */
 }
 
-.ap-gate.is-in .ap-panel__board {
-  clip-path: inset(12px 0 0);
+/* Trục trên và hai dây tua rua */
+.ap-panel__board::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: -0.41em;
+  left: -0.645em;
+  width: var(--rod);
+  height: 3.1em;
+  background:
+    url(/after/truc-cuon.webp) 0 0 / 100% auto no-repeat,
+    url(/after/tua-rua.webp) 0 0.5em / 0.56em auto no-repeat,
+    url(/after/tua-rua.webp) 100% 0.5em / 0.56em auto no-repeat;
+}
+
+/* Trục dưới: lớp phủ cao bằng tờ giấy, rơi cùng nhịp với mép giấy */
+.ap-panel__roll {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform: translateY(-100%);
+}
+
+.ap-panel__roll::after {
+  content: '';
+  position: absolute;
+  bottom: -0.41em;
+  left: -0.645em;
+  width: var(--rod);
+  height: 0.82em;
+  background: url(/after/truc-cuon.webp) 0 0 / 100% 100%;
+}
+
+/* Vân giấy chạy trên thân trục để thấy trục đang lăn, đứng yên thì ẩn */
+.ap-panel__roll::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  bottom: -0.33em;
+  left: 0.03em;
+  right: 0.03em;
+  height: 0.66em;
+  background: repeating-linear-gradient(#b9874800 0 0.13em, #b98748 0.17em, #7a4a20 0.2em, #b9874800 0.22em 0.33em);
+  opacity: 0;
+}
+
+/* Chỗ cầm ở trục dưới, rộng hơn trục một chút cho dễ bấm */
+.ap-panel__grip {
+  position: absolute;
+  z-index: 2;
+  bottom: -0.65em;
+  left: -0.645em;
+  width: var(--rod);
+  height: 1.3em;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: grab;
+  pointer-events: auto;
+  touch-action: none; /* kéo trục thì không cuộn trang */
+}
+
+.ap-panel__grip:active {
+  cursor: grabbing;
+}
+
+/* Đã có người cầm vào: vị trí do --rolled (Panel.tsx) quyết định */
+.ap-panel.is-held .ap-panel__paper {
+  clip-path: inset(0 0 calc(var(--rolled) * 100%));
+}
+
+.ap-panel.is-held .ap-panel__roll {
+  transform: translateY(calc(var(--rolled) * -100%));
+}
+
+.ap-panel.is-held .ap-panel__roll::before {
+  background-position: 0 calc(var(--rolled) * 6.6em);
+  opacity: var(--spin, 0);
+}
+
+.ap-panel.is-held .ap-panel__roll::after {
+  transform: scaleY(calc(1 + var(--rolled) / 2));
+}
+
+/* Thả cuộn giấy: rơi nhanh dần, chạm đáy nảy hai nhịp rồi cả cuộn đung đưa và đứng yên.
+   ap-unroll và ap-drop phải cùng mốc % và cùng nhịp để trục luôn dính mép giấy. */
+.ap-panel.is-in {
+  --fall: 3s var(--late, 0s) both;
+}
+
+.ap-panel--right.is-in {
+  --late: 0.22s;
+}
+
+.ap-panel.is-in .ap-panel__paper {
+  animation: ap-unroll var(--fall);
+}
+
+.ap-panel.is-in .ap-panel__roll {
+  animation: ap-drop var(--fall);
+}
+
+.ap-panel.is-in .ap-panel__roll::before {
+  animation: ap-spin var(--fall);
+}
+
+.ap-panel.is-in .ap-panel__roll::after {
+  animation: ap-thin var(--fall);
+}
+
+.ap-panel.is-in .ap-panel__board {
+  animation: ap-sway 2.6s calc(var(--late, 0s) + 2s) ease-in-out;
+}
+
+@keyframes ap-unroll {
+  0% {
+    clip-path: inset(0 0 100%);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.8, 0.7);
+  }
+  68% {
+    clip-path: inset(0);
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.5, 1);
+  }
+  77% {
+    clip-path: inset(0 0 6%);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.4);
+  }
+  86% {
+    clip-path: inset(0);
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.5, 1);
+  }
+  92% {
+    clip-path: inset(0 0 1.6%);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.4);
+  }
+  100% {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes ap-drop {
+  0% {
+    transform: translateY(-100%);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.8, 0.7);
+  }
+  68% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.5, 1);
+  }
+  77% {
+    transform: translateY(-6%);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.4);
+  }
+  86% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.5, 1);
+  }
+  92% {
+    transform: translateY(-1.6%);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.4);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+/* Dịch tròn số vân (0.33em mỗi vân) */
+@keyframes ap-spin {
+  0% {
+    opacity: 0;
+    background-position: 0 0;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.8, 0.7);
+  }
+  8%,
+  62% {
+    opacity: 0.55;
+  }
+  72%,
+  100% {
+    opacity: 0;
+    background-position: 0 -6.6em;
+  }
+}
+
+/* Cuộn còn nhiều giấy thì dày, thả hết thì chỉ còn trục */
+@keyframes ap-thin {
+  0% {
+    transform: scaleY(1.5);
+  }
+  68%,
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes ap-sway {
+  20% {
+    transform: rotate(0.9deg);
+  }
+  45% {
+    transform: rotate(-0.6deg);
+  }
+  70% {
+    transform: rotate(0.3deg);
+  }
 }
 
 .ap-gate__text {

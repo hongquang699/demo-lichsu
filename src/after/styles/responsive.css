@@ -3,7 +3,7 @@
   /* Hai vế đứng cạnh nhau như cánh cổng, lời mở nằm bên dưới */
   .ap-gate {
     grid-template-columns: 1fr 1fr;
-    gap: 0 20px;
+    gap: 0 64px; /* chừa chỗ cho núm trục cuộn thò ra */
     padding-inline: var(--ap-gutter);
   }
 
@@ -101,8 +101,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ap-panel__board {
-    clip-path: inset(12px 0 0);
-    transition: none;
+  .ap-panel:not(.is-held) :is(.ap-panel__board, .ap-panel__paper, .ap-panel__roll),
+  .ap-panel:not(.is-held) .ap-panel__roll::before,
+  .ap-panel:not(.is-held) .ap-panel__roll::after {
+    animation: none !important;
+    clip-path: none;
+    transform: none;
   }
 }

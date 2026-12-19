@@ -1,5 +1,5 @@
 import { useRef, type CSSProperties } from 'react';
-import { useInView } from '../history/hooks';
+import { useInView, useVisible } from '../history/hooks';
 import { FilmRoll } from './FilmRoll';
 import { DawnScene, DayScene, NightScene } from './Scenes';
 import { art, LITE } from './shared';
@@ -41,13 +41,14 @@ function Panel({ line, side }: { line: string; side: 'left' | 'right' }) {
 
 export function AfterPhan() {
   const rootRef = useRef<HTMLDivElement>(null);
+  const [heroRef, heroOn] = useVisible<HTMLElement>(0);
   const [gateRef, gateSeen] = useInView<HTMLElement>(0.2);
   const atEnd = useFilmScroll(rootRef); // cuộn tới cuối trang thì cất nút cuộn đi
   const [auto, setAuto] = useAutoScroll();
 
   return (
     <div ref={rootRef} className={`ap${LITE ? ' is-lite' : ''}`}>
-      <header className="ap-hero">
+      <header ref={heroRef} className={`ap-hero${heroOn ? ' is-on' : ''}`}>
         <picture>
           <source media="(max-aspect-ratio: 1/1)" srcSet={art('san-phuong-doc.webp')} />
           <img className="ap-hero__art" src={art('san-phuong.webp')} alt="" />

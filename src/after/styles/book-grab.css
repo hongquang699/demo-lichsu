@@ -49,7 +49,7 @@
 }
 
 @media (hover: hover) {
-  .bk-side--right:not(.is-cover) ~ .bk-grab:hover:not(:active)::after {
+  .bk-side--right:not(.is-cover) ~ .bk-grab:not(.bk-leaf ~ *):hover:not(:active)::after {
     width: 52px;
   }
 }

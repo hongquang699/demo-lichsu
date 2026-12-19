@@ -46,6 +46,10 @@
   inset: 0 0 0 50%;
 }
 
+.bk-warm {
+  visibility: hidden;
+}
+
 .bk-sheet {
   position: absolute;
   inset: 0;

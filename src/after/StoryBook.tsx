@@ -35,6 +35,12 @@ export function StoryBook() {
               <i />
             </div>
           </div>
+          {/* Dàn chữ trang đầu từ lúc tải trang, để sách tự mở giữa lúc đang cuộn thì không khựng */}
+          {at === 0 && turn === null && (
+            <div className="bk-side bk-side--right is-cover bk-warm" aria-hidden="true">
+              <Right k={1} single={single} />
+            </div>
+          )}
           {at + (turn ?? 0) > 0 && <div className="bk-ribbon" />}
           {turn !== null && (
             <div className={`bk-leaf${turn === 0 ? ' bk-leaf--cover' : ''}`} aria-hidden="true">

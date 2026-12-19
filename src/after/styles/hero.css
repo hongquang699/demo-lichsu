@@ -42,6 +42,11 @@
   animation: ap-fall linear infinite;
 }
 
+/* Ra khỏi màn hình thì dừng: ở xa quá, trình duyệt không giao hoa rơi cho card đồ hoạ nữa mà bắt CPU tính từng hình */
+.ap-hero:not(.is-on) .ap-petals i {
+  animation-play-state: paused;
+}
+
 @keyframes ap-fall {
   0% {
     opacity: 0;

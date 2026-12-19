@@ -1,0 +1,103 @@
+/* ----- Màn hình hẹp ----- */
+@media (max-width: 900px) {
+  /* Hai vế đứng cạnh nhau như cánh cổng, lời mở nằm bên dưới */
+  .ap-gate {
+    grid-template-columns: 1fr 1fr;
+    gap: 0 20px;
+    padding-inline: var(--ap-gutter);
+  }
+
+  .ap-panel--left {
+    justify-self: end;
+  }
+
+  .ap-panel--right {
+    grid-column: 2;
+  }
+
+  .ap-gate__text {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    max-width: 35em;
+    padding-top: 56px;
+    justify-self: center;
+  }
+
+  .ap-spread {
+    display: block;
+    padding-top: 0;
+  }
+
+  .ap-spread__branch {
+    position: static;
+    width: min(88vw, 560px);
+    margin: 0 calc(var(--ap-gutter) * -1) 8px auto;
+  }
+
+  .ap-night__intro h2 {
+    font-size: 24px;
+  }
+
+  .ap-night__intro {
+    grid-template-columns: 1fr;
+    max-width: 600px;
+  }
+}
+
+@media (max-width: 600px) {
+  /* Điện thoại chỉ thấy đoạn giữa tranh: dùng bản cắt sẵn, cùng độ nét mà nhẹ bằng nửa */
+  .ap-gate {
+    background-image: url(/after/ngay-san-nho.webp), url(/after/ngay-troi-nho.webp);
+    background-size: 600px auto;
+  }
+
+  .ap-night {
+    background-image: url(/after/dem-san-nho.webp), url(/after/dem-troi-nho.webp);
+    background-size: 600px auto;
+  }
+
+  /* Chừa chỗ cho nút tự cuộn ở góc phải */
+  .ap-book__nav {
+    gap: 6px;
+    padding-right: 60px;
+    white-space: nowrap;
+  }
+
+  :root:has(.page--after) .site-nav {
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-inline: 6px;
+  }
+
+  :root:has(.page--after) .site-nav__link {
+    padding-inline: 9px;
+  }
+
+  .ap-scroll {
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .ap-scroll__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .ap-hero__head {
+    inset: 39% 14% auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ap-panel__board {
+    clip-path: none;
+    transition: none;
+  }
+}

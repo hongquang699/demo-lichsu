@@ -1,0 +1,12 @@
+/* Người xem tắt chuyển động: giữ mây và chim đứng yên như trong tranh */
+@media (prefers-reduced-motion: reduce) {
+  .sc * {
+    animation-play-state: paused !important;
+  }
+
+  .sc-petal,
+  .sc-comet,
+  .sc-fly {
+    display: none;
+  }
+}

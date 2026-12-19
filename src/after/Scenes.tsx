@@ -1,0 +1,151 @@
+import type { CSSProperties, ReactNode } from 'react';
+import { useVisible } from '../history/hooks';
+import { art } from './shared';
+
+/* ---------- Chuyển động nền cho mảng vàng (ban ngày) và mảng xanh (ban đêm) ----------
+   Chỉ dịch chuyển, phóng thu và đổi độ mờ. Nhóm nào ra khỏi màn hình thì dừng; đang cuộn nhanh hoặc lật trang sách
+   cũng tạm dừng để nhường máy (xem styles/scene.css). */
+
+const css = (v: Record<string, string | number>) => v as CSSProperties;
+
+/** Mây: [cách mép trên % bề ngang tranh, bề ngang %, giây đi hết màn hình, đã đi được bao nhiêu phần] */
+const CLOUDS = [
+  [1.2, 14, 110, 0.3],
+  [2.4, 17, 140, 0.66],
+  [6.6, 8, 90, 0.52],
+];
+
+/** Chim trong đàn: [x, y theo % khung đàn, cỡ %, trễ giây] */
+const BIRDS = [
+  [0, 40, 30, 0],
+  [34, 0, 38, 0.22],
+  [64, 48, 28, 0.4],
+];
+
+/** Hoa rơi trong dải lề: [ngang % của dải, giây rơi, trễ giây, cỡ px] */
+const PETALS = [
+  [12, 21, 0, 13],
+  [50, 26, 9, 10],
+  [30, 24, 16, 12],
+];
+
+/** Sao nhấp nháy: [ngang %, cách mép trên % bề ngang tranh, cỡ px, trễ giây] */
+const STARS = [
+  [14, 11, 15, 0],
+  [31, 7, 11, 1.7],
+  [43, 11.5, 14, 3.1],
+  [52, 4, 11, 0.9],
+  [73, 10, 16, 2.4],
+  [84, 12.5, 12, 4],
+];
+
+/** Đom đóm trên thảm cỏ: [ngang %, cách đáy % bề ngang tranh, trễ giây, giây bay] */
+const FIREFLIES = [
+  [5, 3, 0, 9],
+  [13, 6, 3, 11],
+  [21, 4, 6, 10],
+  [30, 2, 1.5, 12],
+  [68, 3, 4, 10],
+  [77, 5.5, 0.8, 12],
+  [86, 3, 5, 9],
+  [95, 6, 2.2, 11],
+];
+
+/** Cửa sổ sáng đèn trong tranh dem-san (rộng 2000, cao 520): [x, y, rộng, cao] */
+const WINDOWS = [
+  [783, 239, 48, 34],
+  [912, 239, 37, 38],
+  [1052, 239, 35, 38],
+  [982, 303, 36, 38],
+  [784, 302, 48, 35],
+];
+
+/** Một nhóm chuyển động, chỉ chạy khi đang hiện trên màn hình. */
+function Layer({ place, children }: { place: 'top' | 'bottom' | 'left' | 'right'; children: ReactNode }) {
+  const [ref, on] = useVisible<HTMLDivElement>(0);
+  return (
+    <div ref={ref} className={`sc sc--${place}${on ? ' is-on' : ''}`} aria-hidden="true">
+      {children}
+    </div>
+  );
+}
+
+/** Hoa rơi ở hai lề. Dải hẹp để không đè lên chữ và sách: đè lên thì trình duyệt phải ghép lại cả mảng mỗi khung hình. */
+function Petals() {
+  return (['left', 'right'] as const).map((side, k) => (
+    <Layer key={side} place={side}>
+      {PETALS.map(([x, dur, delay, size], i) => (
+        <i
+          key={i}
+          className="sc-petal"
+          style={css({ left: `${x}%`, width: size, '--t': `${dur + k * 2}s`, '--d': `${-delay - k * 5}s` })}
+        />
+      ))}
+    </Layer>
+  ));
+}
+
+export function DayScene() {
+  return (
+    <>
+      <Layer place="top">
+        {CLOUDS.map(([y, w, dur, done], i) => (
+          <img
+            key={i}
+            className="sc-cloud"
+            src={art('may.webp')}
+            alt=""
+            style={css({ '--y': y, '--w': w, '--t': `${dur}s`, '--d': `${-dur * done}s` })}
+          />
+        ))}
+        <div className="sc-flock">
+          {BIRDS.map(([x, y, w, delay], i) => (
+            <svg
+              key={i}
+              viewBox="-16 -12 34 24"
+              style={css({ left: `${x}%`, top: `${y}%`, width: `${w}%`, '--d': `${-delay}s` })}
+            >
+              <path d="M-16-5Q-6-7 0 0Q6-9 17-9Q7-3 2 4L5 10L0 6L-4 11L-2 3.5Q-8-3-16-5Z" fill="currentColor" />
+            </svg>
+          ))}
+        </div>
+      </Layer>
+      <Petals />
+    </>
+  );
+}
+
+export function NightScene() {
+  return (
+    <>
+      <Layer place="top">
+        {STARS.map(([x, y, size, delay], i) => (
+          <i key={i} className="sc-star" style={css({ left: `${x}%`, '--y': y, width: size, '--d': `${-delay}s` })} />
+        ))}
+        <i className="sc-comet" />
+      </Layer>
+      <Petals />
+      <Layer place="bottom">
+        <div className="sc-school">
+          {WINDOWS.map(([x, y, w, h], i) => (
+            <i
+              key={i}
+              className="sc-window"
+              style={css({
+                left: `${x / 20}%`,
+                top: `${y / 5.2}%`,
+                width: `${w / 20}%`,
+                height: `${h / 5.2}%`,
+                '--t': `${17 + i * 5}s`,
+                '--d': `${-i * 7}s`,
+              })}
+            />
+          ))}
+        </div>
+        {FIREFLIES.map(([x, y, delay, dur], i) => (
+          <i key={i} className="sc-fly" style={css({ left: `${x}%`, '--y': y, '--t': `${dur}s`, '--d': `${-delay}s` })} />
+        ))}
+      </Layer>
+    </>
+  );
+}

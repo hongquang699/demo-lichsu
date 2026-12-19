@@ -1,0 +1,43 @@
+/* ---------- Chuyển động nền của mảng vàng và mảng xanh ----------
+   Nằm giữa nền tranh và chữ. --art (bề ngang tranh) lấy từ .ap-gate, .ap-night */
+.ap-gate,
+.ap-night {
+  position: relative;
+  isolation: isolate;
+}
+
+.sc {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  container-type: size; /* để hoa rơi hết chiều cao mảng bằng cqh */
+}
+
+.sc--top {
+  bottom: auto;
+  height: calc(var(--art) * 0.165); /* khoảng trời phía trên chữ */
+}
+
+.sc--bottom {
+  top: auto;
+  height: calc(var(--art) * 0.25);
+}
+
+.sc--left {
+  right: auto;
+  width: max(4.2%, 20px);
+}
+
+.sc--right {
+  left: auto;
+  width: max(4.2%, 20px);
+}
+
+/* Ra khỏi màn hình, cuộn nhanh (is-busy, đặt ở useFilmScroll.ts) hoặc đang lật trang thì cảnh nền đứng lại, nhường máy.
+   Phải đủ ưu tiên để thắng thuộc tính gộp `animation` ở các lớp bên dưới */
+.ap .sc:not(.is-on) *,
+.ap:is(.is-busy, :has(.bk-leaf)) .sc * {
+  animation-play-state: paused;
+}

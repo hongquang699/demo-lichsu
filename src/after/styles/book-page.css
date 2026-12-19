@@ -1,0 +1,108 @@
+/* ----- Mặt giấy ----- */
+.bk-page {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 9% 10% 11%;
+  background: var(--grain), #fdf6e3;
+  color: var(--ap-ink);
+}
+
+/* Giấy võng vào gáy: tối ở khe, gợn sáng rồi phẳng dần ra mép */
+.bk-page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgb(66 46 18 / 0.5),
+    rgb(66 46 18 / 0.2) 3.5%,
+    rgb(66 46 18 / 0.06) 9%,
+    rgb(255 255 255 / 0.4) 17%,
+    transparent 36%,
+    transparent 88%,
+    rgb(66 46 18 / 0.09)
+  );
+}
+
+.bk-page--left::before {
+  transform: scaleX(-1);
+}
+
+.bk-num {
+  position: absolute;
+  bottom: 4.5%;
+  right: 11%;
+  font-size: 17px;
+}
+
+.bk-page--left .bk-num {
+  right: auto;
+  left: 11%;
+}
+
+.bk-words {
+  position: relative; /* nằm trên lớp sáng tối của giấy để chữ không bị nhạt */
+}
+
+.ap .bk-words h2 {
+  margin-bottom: 0.55em;
+  font-size: clamp(27px, 3vw, 48px);
+  line-height: 1.18;
+  color: var(--ap-son);
+}
+
+.bk-words p {
+  font-size: clamp(18px, 1.65vw, 26px);
+  line-height: 1.62;
+}
+
+/* Chữ cái mở đầu to như đầu chương sách in */
+.bk-words h2 + p::first-letter {
+  float: left;
+  padding: 0.07em 0.1em 0 0;
+  font-family: var(--ap-display);
+  font-size: 3.35em;
+  line-height: 0.78;
+  color: var(--ap-ink);
+}
+
+.ap .bk-words .bk-words__who {
+  margin-top: 1.5em;
+  text-indent: 0;
+  text-align: right;
+  font-style: italic;
+}
+
+/* Ảnh rửa dán vào trang bằng bốn góc giấy, hơi lệch tay */
+.bk-photo {
+  position: relative;
+  transform: rotate(-1.3deg);
+}
+
+.bk-photo img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: clamp(8px, 0.9vw, 14px) solid #fff;
+  border-radius: 5px;
+  box-shadow:
+    0 1px 2px rgb(40 30 12 / 0.4),
+    0 8px 18px -4px rgb(40 30 12 / 0.4);
+}
+
+.bk-photo::after {
+  --c: var(--ap-ink) 24px, transparent 24.5px;
+  content: '';
+  position: absolute;
+  inset: -6px;
+  background:
+    linear-gradient(135deg, var(--c)) 0 0 / 40px 40px no-repeat,
+    linear-gradient(225deg, var(--c)) 100% 0 / 40px 40px no-repeat,
+    linear-gradient(45deg, var(--c)) 0 100% / 40px 40px no-repeat,
+    linear-gradient(315deg, var(--c)) 100% 100% / 40px 40px no-repeat;
+}

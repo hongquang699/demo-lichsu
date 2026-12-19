@@ -1,0 +1,93 @@
+/* ---------- Trang After Phan: tranh khắc gỗ in bằng màu trường Phan ----------
+   Vàng tường vôi và xanh dương logo đứng thành mảng lớn như ván in, không dùng chuyển sắc.
+   Đỏ phượng cho tiêu đề và hoa, trắng áo dài làm nền giấy. Xanh lá chỉ có trong tranh. */
+:root:has(.page--after) {
+  --ap-paper: #fcf7e6; /* trùng nền tranh trong public/after, đổi thì phải xuất lại tranh */
+  --ap-ink: #15305a; /* xanh dương logo, biển cổng */
+  --ap-son: #c02a1b; /* đỏ phượng, ngọn lửa trên logo */
+  --ap-wall: #f2c243; /* vàng tường vôi dãy nhà học */
+  --ap-gold: #ffd54a; /* vàng logo, dùng trên nền xanh */
+  --ap-display: 'Yeseva One', 'Old Standard TT', Georgia, serif;
+  --ap-text: 'Old Standard TT', 'Noto Serif', Georgia, serif;
+  --ap-gutter: clamp(20px, 5vw, 80px);
+  --ap-nav: 56px;
+  background: var(--ap-ink);
+  scrollbar-color: var(--ap-son) var(--ap-ink);
+}
+
+/* Thanh chuyển trang: nẹp mực phía trên bức tranh */
+:root:has(.page--after) .site-nav {
+  max-width: none;
+  height: var(--ap-nav);
+  padding: 0 calc(var(--ap-gutter) - 14px);
+  align-items: center;
+  background: var(--ap-ink);
+  font-family: var(--ap-text);
+}
+
+:root:has(.page--after) .site-nav__link {
+  border-radius: 0;
+  color: var(--ap-paper);
+  white-space: nowrap;
+}
+
+:root:has(.page--after) .site-nav__link.is-active {
+  background: var(--ap-son);
+}
+
+.page.page--after {
+  --bar-height: 0px;
+  max-width: none;
+  padding: 0;
+  overflow-x: clip;
+}
+
+.ap {
+  background: var(--ap-paper);
+  color: var(--ap-ink);
+  font-family: var(--ap-text);
+  font-size: clamp(19px, 1.45vw, 24px);
+  line-height: 1.6;
+}
+
+.ap ::selection {
+  background: var(--ap-ink);
+  color: var(--ap-gold);
+}
+
+.ap :focus-visible {
+  outline: 3px solid var(--ap-gold);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--ap-ink);
+}
+
+.ap h1,
+.ap h2 {
+  margin: 0;
+  font-family: var(--ap-display);
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+.ap p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+/* Đoạn sau thụt đầu dòng như sách in, không cách dòng trắng */
+.ap p + p {
+  text-indent: 1.6em;
+}
+
+.ap img {
+  display: block;
+}
+
+.ap-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

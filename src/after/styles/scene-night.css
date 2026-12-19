@@ -1,0 +1,111 @@
+/* ----- Ban đêm ----- */
+.sc-star {
+  position: absolute;
+  top: calc(var(--art) * var(--y) / 100);
+  aspect-ratio: 1;
+  background: #fff3c9;
+  clip-path: polygon(50% 0, 57% 43%, 100% 50%, 57% 57%, 50% 100%, 43% 57%, 0 50%, 43% 43%);
+  animation: sc-twinkle 4.6s ease-in-out var(--d) infinite;
+}
+
+@keyframes sc-twinkle {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.6);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+}
+
+/* Sao băng: vệt thon vụt qua rồi nghỉ lâu */
+.sc-comet {
+  position: absolute;
+  top: calc(var(--art) * 0.02);
+  left: 48%;
+  width: calc(var(--art) * 0.09);
+  height: 3px;
+  background: #fff3c9;
+  clip-path: polygon(0 50%, 100% 0, 100% 100%);
+  opacity: 0;
+  animation: sc-comet 13s linear -9s infinite;
+}
+
+@keyframes sc-comet {
+  0%,
+  90% {
+    opacity: 0;
+    transform: rotate(160deg) translate3d(0, 0, 0);
+  }
+  92% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+    transform: rotate(160deg) translate3d(calc(var(--art) * 0.26), 0, 0);
+  }
+}
+
+.sc-school {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: var(--art);
+  aspect-ratio: 2000 / 520;
+  margin-left: calc(var(--art) / -2);
+}
+
+/* Cửa sổ tắt đèn: phủ màu đêm lên ô đang sáng trong tranh */
+.sc-window {
+  position: absolute;
+  background: #122a52;
+  opacity: 0;
+  animation: sc-lamp var(--t) linear var(--d) infinite;
+}
+
+@keyframes sc-lamp {
+  0%,
+  52% {
+    opacity: 0;
+  }
+  54%,
+  92% {
+    opacity: 0.86;
+  }
+  94%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.sc-fly {
+  position: absolute;
+  bottom: calc(var(--art) * var(--y) / 100);
+  width: 16px;
+  aspect-ratio: 1;
+  background: radial-gradient(circle, #fff3b0 14%, #ffd54a66 30%, transparent 68%);
+  animation: sc-hover var(--t) ease-in-out var(--d) infinite;
+}
+
+@keyframes sc-hover {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+  }
+  20% {
+    opacity: 1;
+    transform: translate3d(22px, -26px, 0);
+  }
+  45% {
+    opacity: 0.25;
+    transform: translate3d(-8px, -52px, 0);
+  }
+  70% {
+    opacity: 1;
+    transform: translate3d(30px, -70px, 0);
+  }
+}

@@ -1,0 +1,136 @@
+/* ----- Cuộn phim 35mm ----- */
+.ap-film {
+  --shot: max(200px, 20.5vw); /* một màn hình thấy khoảng ba ô; đừng chặn cỡ tối đa, màn rất rộng sẽ hụt phim */
+  --edge: clamp(48px, 3.8vw, 62px); /* mép phim: chữ in mép + hàng lỗ răng */
+  --band: calc(var(--shot) + var(--edge) * 2);
+  position: relative;
+  padding: clamp(64px, 7vw, 112px) 0;
+  overflow-x: clip;
+}
+
+.ap-film__track {
+  display: flex;
+  width: max-content;
+  background: var(--ap-ink);
+}
+
+.ap-film.is-near :is(.ap-film__track, .ap-film__reel--banh) {
+  will-change: transform;
+}
+
+/* Mỗi ô phim đúng 8 lỗ răng như phim thật. Lỗ nằm trên từng ô nên chạy theo phim và nối liền nhau */
+.ap-frame {
+  --hole: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 30' preserveAspectRatio='xMidYMid meet'%3E%3Crect x='30' y='1' width='40' height='28' rx='6' fill='%23fcf7e6'/%3E%3C/svg%3E");
+  position: relative;
+  flex: none;
+  margin: 0;
+  padding: var(--edge) 9px;
+  background:
+    var(--hole) 0 calc(var(--edge) - 28px) / 12.5% 20px repeat-x,
+    var(--hole) 0 calc(100% - var(--edge) + 28px) / 12.5% 20px repeat-x;
+}
+
+.ap-frame img {
+  width: auto;
+  height: var(--shot);
+  aspect-ratio: 3 / 2; /* khổ phim 35mm */
+  object-fit: cover; /* ảnh thật khổ nào cũng không bị méo */
+  border-radius: 5px;
+}
+
+/* Chữ in mép phim */
+.ap-frame__num,
+.ap-frame figcaption {
+  position: absolute;
+  left: 22px;
+  font-size: 16px;
+  line-height: 1;
+  color: var(--ap-gold);
+}
+
+.ap-frame__num {
+  top: calc((var(--edge) - 28px - 16px) / 2);
+}
+
+.ap-frame figcaption {
+  bottom: calc((var(--edge) - 28px - 16px) / 2);
+}
+
+/* Cuộn phim che đầu dải, phim chui ra từ sau nó. Lớp vỏ xoay bằng JS nên căn giữa bằng translateY */
+.ap-film__reel {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.ap-film__reel img {
+  max-width: none;
+  width: auto;
+  height: 100%;
+}
+
+/* tròn đúng để quay không lắc */
+.ap-film__reel--banh {
+  width: calc(var(--band) * 1.24);
+  height: calc(var(--band) * 1.24);
+}
+
+/* Bánh phim lấn ra ngoài mép để phim không lộ ở phía sau nó */
+.ap-film--left .ap-film__reel--banh {
+  left: calc(var(--band) * -0.34);
+}
+
+.ap-film--right .ap-film__reel--banh {
+  right: calc(var(--band) * -0.34);
+}
+
+.ap-film__reel--hop {
+  left: 2vw;
+  height: calc(var(--band) * 1.2);
+}
+
+/* Che phần phim nằm bên trái hộp, để phim chỉ hiện từ khe hộp trở đi */
+.ap-film__reel--hop::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 5% 50% 5% -100vw;
+  background: var(--ap-paper);
+}
+
+.is-lite .ap-film__reel--hop::before {
+  content: none;
+}
+
+/* Vuốt tay: cuộn phim nằm đầu dải và trôi theo phim */
+.is-lite .ap-film {
+  display: flex;
+  align-items: center;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.is-lite .ap-film .ap-film__reel {
+  position: relative;
+  inset: auto;
+  flex: none;
+  margin-right: calc(var(--band) * -0.3);
+  transform: none;
+}
+
+.is-lite .ap-film .ap-film__reel--banh {
+  margin-left: calc(var(--band) * -0.34);
+}
+
+.is-lite .ap-film .ap-film__reel--hop {
+  margin-right: calc(var(--band) * -0.06);
+}
+
+.is-lite .ap-film__track {
+  flex: none;
+}
+
+.is-lite .ap-film.is-near :is(.ap-film__track, .ap-film__reel--banh) {
+  will-change: auto;
+}

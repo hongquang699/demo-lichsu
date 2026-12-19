@@ -1,0 +1,36 @@
+/* ----- Trang văn, cành phượng ngả vào từ mép phải ----- */
+.ap-spread {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+  align-items: center;
+  min-height: min(37vw, 600px);
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 24px var(--ap-gutter);
+}
+
+.ap-spread section {
+  position: relative;
+  grid-column: 1 / span 6;
+}
+
+.ap-spread h2 {
+  margin-bottom: 0.7em;
+  font-size: clamp(27px, 2.5vw, 39px);
+  line-height: 1.3;
+  color: var(--ap-son);
+}
+
+.ap-spread p {
+  max-width: 34em;
+}
+
+.ap-spread__branch {
+  position: absolute;
+  top: 0;
+  right: min(0px, (1500px - 100vw) / 2);
+  width: min(46vw, 760px);
+  height: auto;
+}

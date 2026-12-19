@@ -4,18 +4,21 @@ import { PlayerBar } from './PlayerBar';
 import { HistoryPage } from './history/HistoryPage';
 import { Fleuron } from './history/Ornament';
 import { FamilyRun } from './family/FamilyRun';
+import { AfterPhan } from './after/AfterPhan';
 
-type Page = 'home' | 'history' | 'family';
+type Page = 'home' | 'history' | 'family' | 'after';
 
 const PAGES: { id: Page; label: string; hash: string }[] = [
   { id: 'home', label: 'Trang chủ', hash: '#/' },
   { id: 'history', label: 'Lịch sử', hash: '#/lich-su' },
   { id: 'family', label: 'Gia đình', hash: '#/gia-dinh' },
+  { id: 'after', label: 'After Phan', hash: '#/after-phan' },
 ];
 
 const pageFromHash = (): Page => {
   if (window.location.hash === '#/lich-su') return 'history';
   if (window.location.hash === '#/gia-dinh') return 'family';
+  if (window.location.hash === '#/after-phan') return 'after';
   return 'home';
 };
 
@@ -45,7 +48,7 @@ export default function App() {
           </a>
         ))}
       </nav>
-      <main className={`page${page === 'history' ? ' page--history' : ''}`}>
+      <main className={`page${page === 'history' ? ' page--history' : page === 'after' ? ' page--after' : ''}`}>
         {page === 'home' ? (
           <>
             <h1 className="page__title">Trang âm nhạc (demo)</h1>
@@ -55,12 +58,14 @@ export default function App() {
           </>
         ) : page === 'family' ? (
           <FamilyRun />
+        ) : page === 'after' ? (
+          <AfterPhan />
         ) : (
           <HistoryPage />
         )}
       </main>
-      {/* Trang Lịch sử không có thanh phát nhạc */}
-      {page !== 'history' && <PlayerBar />}
+      {/* Trang Lịch sử và After Phan không có thanh phát nhạc */}
+      {page !== 'history' && page !== 'after' && <PlayerBar />}
     </>
   );
 }

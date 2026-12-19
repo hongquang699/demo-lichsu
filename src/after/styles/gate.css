@@ -1,0 +1,68 @@
+/* ----- Cổng: tường vôi vàng, hai vế câu đối xanh như biển cổng trường ----- */
+.ap-gate {
+  display: grid;
+  grid-template-columns: auto minmax(0, 35em) auto;
+  justify-content: space-between;
+  align-items: center;
+  gap: clamp(28px, 6vw, 120px);
+  --art: max(100vw, 1100px); /* bề ngang tranh; màn hẹp thì cắt bớt hai bên */
+  padding: 0 clamp(20px, 8vw, 150px) calc(var(--art) * 0.31);
+  /* Ban ngày: cổng trường với những con đường toả đi muôn nẻo, phía trên là mây và tán phượng */
+  background:
+    url(/after/ngay-san.webp) 50% 100% / var(--art) auto no-repeat,
+    url(/after/ngay-troi.webp) 50% 0 / var(--art) auto no-repeat,
+    var(--ap-wall);
+  color: var(--ap-ink);
+}
+
+.ap .ap-panel {
+  grid-row: 1;
+  text-indent: 0;
+}
+
+.ap-panel--left {
+  grid-column: 1;
+}
+
+.ap-panel--right {
+  grid-column: 3;
+}
+
+.ap-panel__board {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 3.6em;
+  padding: 1.5em 0 1em;
+  font-family: var(--ap-display);
+  font-size: clamp(34px, 3.5vw, 56px);
+  line-height: 1.42;
+  color: var(--ap-gold);
+  background: var(--ap-ink);
+  /* nẹp vàng lùi vào trong mép ván */
+  outline: 2px solid var(--ap-gold);
+  outline-offset: -10px;
+  /* buông xuống như cuộn liễn khi tới nơi */
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ap-panel--right .ap-panel__board {
+  transition-delay: 0.25s;
+}
+
+.ap-gate.is-in .ap-panel__board {
+  clip-path: inset(0);
+}
+
+.ap-gate__text {
+  grid-column: 2;
+  grid-row: 1;
+  padding-top: clamp(130px, 12vw, 230px);
+}
+
+.ap-gate__text h2 {
+  margin-bottom: 0.7em;
+  font-size: clamp(32px, 3.5vw, 54px);
+  line-height: 1.22;
+}

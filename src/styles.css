@@ -114,6 +114,26 @@ body::before {
   padding: 20px 16px 0;
   display: flex;
   gap: 4px;
+  /* Điện thoại hẹp: không bẻ chữ, thiếu chỗ thì vuốt ngang */
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.site-nav__link {
+  flex: none;
+  white-space: nowrap;
+}
+
+@media (max-width: 420px) {
+  .site-nav {
+    gap: 0;
+    padding-inline: 8px;
+  }
+
+  .site-nav .site-nav__link {
+    padding: 8px 10px;
+    font-size: 1rem;
+  }
 }
 
 .site-nav__link {

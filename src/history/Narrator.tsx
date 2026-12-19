@@ -131,6 +131,8 @@ export function Narrator({ page }: { page: number }) {
 
   if (!synth) return null;
 
+  
+
   return (
     <div className="h-narrator">
       {on && noVoice && (

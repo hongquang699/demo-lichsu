@@ -51,19 +51,79 @@
   clip-path: inset(0 0 100%); /* chưa mở: hai trục khép sát nhau */
 }
 
-/* Trục trên và hai dây tua rua */
+/* Trục trên */
 .ap-panel__board::before {
   content: '';
   position: absolute;
-  z-index: 1;
+  z-index: 2;
   top: -0.41em;
   left: -0.645em;
   width: var(--rod);
-  height: 3.1em;
-  background:
-    url(/after/truc-cuon.webp) 0 0 / 100% auto no-repeat,
-    url(/after/tua-rua.webp) 0 0.5em / 0.56em auto no-repeat,
-    url(/after/tua-rua.webp) 100% 0.5em / 0.56em auto no-repeat;
+  height: 0.82em;
+  background: url(/after/truc-cuon.webp) 0 0 / 100% 100%;
+  pointer-events: none;
+}
+
+/* Tua rua treo sau hai núm đỏ */
+.ap-panel__tassel {
+  position: absolute;
+  z-index: 1;
+  top: 0.09em;
+  left: -0.645em;
+  width: 0.56em;
+  height: 2.49em;
+  background: url(/after/tua-rua.webp) 0 0 / 100% 100%;
+  transform-origin: 50% 0;
+  pointer-events: none;
+}
+
+.ap-panel__tassel--right {
+  left: auto;
+  right: -0.645em;
+}
+
+/* Đung đưa như treo trước gió; cổng ra khỏi màn hình thì dừng. Chờ cuộn thả xong mới bắt đầu.
+   Nhịp và độ trễ không đổi giữa is-in và is-held, kẻo cầm vào là giật. */
+.ap-panel {
+  --swing: 1.5deg;
+  transform-origin: 50% 0;
+}
+
+.ap-panel:is(.is-in, .is-held),
+.ap-panel:is(.is-in, .is-held) .ap-panel__tassel {
+  animation: ap-swing 5.6s 3.2s infinite paused;
+}
+
+.ap-panel--right:is(.is-in, .is-held),
+.ap-panel--right:is(.is-in, .is-held) .ap-panel__tassel {
+  animation-duration: 6.2s;
+}
+
+.ap-panel:is(.is-in, .is-held) .ap-panel__tassel {
+  --swing: 5deg;
+  animation-delay: 3.6s; /* tua rua trễ nhịp hơn cuộn giấy */
+}
+
+.ap-gate.is-on :is(.ap-panel, .ap-panel__tassel) {
+  animation-play-state: running !important;
+}
+
+@keyframes ap-swing {
+  0% {
+    transform: none;
+    animation-timing-function: ease-out;
+  }
+  25% {
+    transform: rotate(var(--swing));
+    animation-timing-function: ease-in-out;
+  }
+  75% {
+    transform: rotate(calc(var(--swing) * -1));
+    animation-timing-function: ease-in;
+  }
+  100% {
+    transform: none;
+  }
 }
 
 /* Trục dưới: lớp phủ cao bằng tờ giấy, rơi cùng nhịp với mép giấy */

@@ -29,6 +29,7 @@ const PETALS = [
 export function AfterPhan() {
   const rootRef = useRef<HTMLDivElement>(null);
   const [heroRef, heroOn] = useVisible<HTMLElement>(0);
+  const [gateRef, gateOn] = useVisible<HTMLElement>(0);
   const atEnd = useFilmScroll(rootRef); // cuộn tới cuối trang thì cất nút cuộn đi
   const [auto, setAuto] = useAutoScroll();
 
@@ -74,7 +75,7 @@ export function AfterPhan() {
       <FilmRoll />
 
       {/* Cổng: hai cuộn thư câu đối hai bên lời mở */}
-      <section className="ap-gate">
+      <section ref={gateRef} className={`ap-gate${gateOn ? ' is-on' : ''}`}>
         <DayScene />
         <Panel line={COUPLET[0]} side="left" onGrab={() => setAuto(false)} />
         <Panel line={COUPLET[1]} side="right" onGrab={() => setAuto(false)} />

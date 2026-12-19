@@ -7,6 +7,10 @@
     padding-inline: var(--ap-gutter);
   }
 
+  .ap-panel {
+    --swing: 1deg; /* hai cuộn đứng sát nhau, lắc rộng thì núm chạm nhau */
+  }
+
   .ap-panel--left {
     justify-self: end;
   }
@@ -101,6 +105,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .ap-gate :is(.ap-panel, .ap-panel__tassel) {
+    animation: none !important;
+  }
+
   .ap-panel:not(.is-held) :is(.ap-panel__board, .ap-panel__paper, .ap-panel__roll),
   .ap-panel:not(.is-held) .ap-panel__roll::before,
   .ap-panel:not(.is-held) .ap-panel__roll::after {

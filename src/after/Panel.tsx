@@ -125,6 +125,8 @@ export function Panel({ line, side, onGrab }: PanelProps) {
             <span key={i}>{w}</span>
           ))}
         </span>
+        <span className="ap-panel__tassel" />
+        <span className="ap-panel__tassel ap-panel__tassel--right" />
         <span ref={rollRef} className="ap-panel__roll">
           <button
             type="button"

@@ -47,7 +47,7 @@ export function AfterPhan() {
   const [auto, setAuto] = useAutoScroll();
 
   return (
-    <div ref={rootRef} className={`ap${LITE ? ' is-lite' : ''}`}>
+    <div ref={rootRef} className="ap">
       <header ref={heroRef} className={`ap-hero${heroOn ? ' is-on' : ''}`}>
         <picture>
           <source media="(max-aspect-ratio: 1/1)" srcSet={art('san-phuong-doc.webp')} />

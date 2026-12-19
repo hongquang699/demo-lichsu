@@ -6,6 +6,13 @@
   position: relative;
   padding: clamp(64px, 7vw, 112px) 0;
   overflow-x: clip;
+  touch-action: pan-y pinch-zoom; /* vuốt ngang để kéo phim, vuốt dọc vẫn cuộn trang */
+  user-select: none;
+  cursor: grab;
+}
+
+.ap-film:active {
+  cursor: grabbing;
 }
 
 .ap-film__track {
@@ -97,40 +104,4 @@
   z-index: -1;
   inset: 5% 50% 5% -100vw;
   background: var(--ap-paper);
-}
-
-.is-lite .ap-film__reel--hop::before {
-  content: none;
-}
-
-/* Vuốt tay: cuộn phim nằm đầu dải và trôi theo phim */
-.is-lite .ap-film {
-  display: flex;
-  align-items: center;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.is-lite .ap-film .ap-film__reel {
-  position: relative;
-  inset: auto;
-  flex: none;
-  margin-right: calc(var(--band) * -0.3);
-  transform: none;
-}
-
-.is-lite .ap-film .ap-film__reel--banh {
-  margin-left: calc(var(--band) * -0.34);
-}
-
-.is-lite .ap-film .ap-film__reel--hop {
-  margin-right: calc(var(--band) * -0.06);
-}
-
-.is-lite .ap-film__track {
-  flex: none;
-}
-
-.is-lite .ap-film.is-near :is(.ap-film__track, .ap-film__reel--banh) {
-  will-change: auto;
 }

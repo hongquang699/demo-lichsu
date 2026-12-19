@@ -6,26 +6,26 @@
   flex-direction: column;
   justify-content: center;
   padding: 9% 10% 11%;
-  background: var(--grain), #fdf6e3;
+  background: #f7e9c8;
   color: var(--ap-ink);
 }
 
-/* Giấy võng vào gáy: tối ở khe, gợn sáng rồi phẳng dần ra mép */
+/* Giấy cũ ố ở mép ngoài (trang trái soi gương); võng vào gáy: tối ở khe, gợn sáng rồi phẳng dần ra mép */
 .bk-page::before {
   content: '';
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(
-    90deg,
-    rgb(66 46 18 / 0.5),
-    rgb(66 46 18 / 0.2) 3.5%,
-    rgb(66 46 18 / 0.06) 9%,
-    rgb(255 255 255 / 0.4) 17%,
-    transparent 36%,
-    transparent 88%,
-    rgb(66 46 18 / 0.09)
-  );
+  background:
+    linear-gradient(
+      90deg,
+      rgb(84 50 16 / 0.6),
+      rgb(84 50 16 / 0.26) 3.5%,
+      rgb(84 50 16 / 0.09) 9%,
+      rgb(255 252 240 / 0.45) 18%,
+      transparent 38%
+    ),
+    url(/after/trang-cu.webp) 0 0 / 100% 100%;
 }
 
 .bk-page--left::before {
@@ -88,7 +88,7 @@
   height: auto;
   aspect-ratio: 4 / 3;
   object-fit: cover;
-  border: clamp(8px, 0.9vw, 14px) solid #fff;
+  border: clamp(8px, 0.9vw, 14px) solid #fdf4dc;
   border-radius: 5px;
   box-shadow:
     0 1px 2px rgb(40 30 12 / 0.4),
@@ -96,7 +96,7 @@
 }
 
 .bk-photo::after {
-  --c: var(--ap-ink) 24px, transparent 24.5px;
+  --c: #6b3f20 24px, transparent 24.5px;
   content: '';
   position: absolute;
   inset: -6px;

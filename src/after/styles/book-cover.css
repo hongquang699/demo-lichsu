@@ -9,7 +9,7 @@
   padding: 0 12% 17%;
   overflow: hidden;
   border-radius: 8px var(--round) var(--round) 8px;
-  background: var(--cloth), #b3281a;
+  background: var(--leather);
   color: var(--ap-gold);
   text-align: center;
 }

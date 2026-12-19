@@ -45,7 +45,7 @@
   will-change: opacity;
 }
 
-/* Bìa là tấm cứng: nhô ra khỏi ruột sách, mặt trong là vải đỏ dán giấy */
+/* Bìa là tấm cứng: nhô ra khỏi ruột sách, mặt trong là da dán giấy */
 .bk-leaf--cover .bk-face {
   overflow: visible;
 }
@@ -66,5 +66,5 @@
   position: absolute;
   inset: calc(var(--board) * -1) 0 calc(var(--board) * -1 - 5px) calc(var(--board) * -1);
   border-radius: var(--round) 6px 6px var(--round);
-  background: var(--cloth), #a82518;
+  background: var(--leather);
 }

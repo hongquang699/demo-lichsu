@@ -1,13 +1,10 @@
-/* ---------- Cuốn sách câu chuyện: bìa vải đỏ, ruột giấy, tờ lật cong ---------- */
+/* ---------- Cuốn sách câu chuyện: sách cổ bìa da nâu, giấy ngả vàng, tờ lật cong ---------- */
 .bk {
   --pw: min(45.5vw, 76svh * 0.94, 800px); /* bề ngang một trang */
   --ph: max(var(--pw) / 0.94, 480px);
-  --board: clamp(8px, 1vw, 15px); /* bìa cứng nhô ra ngoài ruột sách */
-  --round: clamp(14px, 1.7vw, 26px); /* góc bìa bo tròn */
-  --grain: url(/after/van-giay.webp);
-  --cloth:
-    repeating-linear-gradient(0deg, rgb(0 0 0 / 0.11) 0 1px, transparent 1px 3px),
-    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.07) 0 1px, transparent 1px 3px);
+  --board: clamp(14px, 1.5vw, 22px); /* bìa cứng nhô ra ngoài ruột sách */
+  --round: clamp(8px, 0.9vw, 14px); /* góc bìa đã mòn */
+  --leather: url(/after/da-nau.webp) 0 0 / 300px #704222;
   width: calc(var(--pw) * 2);
   height: var(--ph);
   margin: 0 auto;
@@ -21,14 +18,30 @@
   user-select: none;
 }
 
-/* ----- Bìa cứng bọc vải ----- */
+/* Gáy khâu chỉ đỏ ló ra dưới chân sách khi sách mở */
+.bk:not(.bk--single) .bk-book:has(.bk-side--left)::before {
+  content: '';
+  position: absolute;
+  left: calc(50% - 34px);
+  bottom: calc(var(--board) * -1 - 15px);
+  width: 68px;
+  height: 22px;
+  border-radius: 0 0 12px 12px;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 7px, #c8402c 7px 10px) 50% 100% / 44px 9px no-repeat,
+    var(--leather);
+  box-shadow: inset 0 -2px 3px rgb(0 0 0 / 0.45);
+}
+
+/* ----- Bìa cứng bọc da ----- */
 .bk-board {
   position: absolute;
   inset: calc(var(--board) * -1) 0 calc(var(--board) * -1 - 5px) calc(var(--board) * -1);
   border-radius: var(--round) 6px 6px var(--round);
-  background: var(--cloth), #a82518;
+  background: var(--leather);
   box-shadow:
-    inset 0 0 0 1px rgb(0 0 0 / 0.2),
+    inset 0 0 0 1px rgb(0 0 0 / 0.35),
+    inset 0 0 0 3px rgb(214 164 98 / 0.28), /* mép da sờn sáng */
     0 34px 50px -12px rgb(0 0 0 / 0.55);
 }
 

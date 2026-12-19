@@ -82,8 +82,8 @@ export function PageShapes() {
 
 /** Mép các tờ giấy còn lại, so le từng nét mảnh dưới trang. */
 export function Edges({ sheets, dir }: { sheets: number; dir: 1 | -1 }) {
-  return Array.from({ length: 4 + sheets * 2 }, (_, i, n = 4 + sheets * 2 - i) => (
-    <b key={i} style={{ transform: `translate(${dir * n}px, ${n}px)`, background: n % 2 ? '#cdc3a6' : '#fffaf0' }} />
+  return Array.from({ length: 8 + sheets * 2 }, (_, i, n = 8 + sheets * 2 - i) => (
+    <b key={i} style={{ transform: `translate(${dir * n}px, ${n}px)`, background: n % 2 ? '#b48a50' : '#f1deb0' }} />
   ));
 }
 

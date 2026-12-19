@@ -8,15 +8,24 @@ export function useAutoScroll() {
   // Trang tự chạy như cuốn phim: mở ra một nhịp rồi bắt đầu cuộn (trừ khi người xem tắt chuyển động)
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const t = setTimeout(() => setAuto(true), 1500);
-    const cancel = () => clearTimeout(t); // người xem tự cuộn trước thì thôi không tự chạy
-    window.addEventListener('wheel', cancel, { passive: true, once: true });
-    window.addEventListener('touchstart', cancel, { passive: true, once: true });
-    return () => {
+    let t = 0;
+    const off = () => {
       clearTimeout(t);
-      window.removeEventListener('wheel', cancel);
-      window.removeEventListener('touchstart', cancel);
+      window.removeEventListener('scroll', wait);
+      window.removeEventListener('touchmove', wait);
     };
+    // Người xem đang tự cuộn thì chờ ngớt tay rồi mới chạy, không huỷ hẳn
+    const wait = () => {
+      clearTimeout(t);
+      t = window.setTimeout(() => {
+        off();
+        setAuto(true);
+      }, 1500);
+    };
+    window.addEventListener('scroll', wait, { passive: true });
+    window.addEventListener('touchmove', wait, { passive: true });
+    wait();
+    return off;
   }, []);
 
   // Tự cuộn chậm xuống; người đọc tự cuộn, bấm phím hoặc tới cuối trang thì dừng

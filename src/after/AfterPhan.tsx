@@ -78,11 +78,11 @@ export function AfterPhan() {
         onClick={() => setAuto(!auto)}
         tabIndex={atEnd ? -1 : undefined}
       >
-        {/* Điện thoại chỉ hiện biểu tượng, chữ vẫn còn cho trình đọc màn hình */}
+        {/* Chỉ hiện biểu tượng, chữ dành cho trình đọc màn hình */}
         <svg viewBox="0 0 16 16" aria-hidden="true">
           <path d={auto ? 'M3 2h3.5v12H3zM9.5 2H13v12H9.5z' : 'M3 1.5 14 8 3 14.5z'} fill="currentColor" />
         </svg>
-        <span className="ap-scroll__label">{auto ? 'Tạm dừng' : 'Xem tiếp'}</span>
+        <span className="ap-sr">{auto ? 'Tạm dừng' : 'Xem tiếp'}</span>
       </button>
 
       <FilmRoll />

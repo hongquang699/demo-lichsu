@@ -109,11 +109,10 @@
     animation: none !important;
   }
 
-  .ap-panel:not(.is-held) :is(.ap-panel__board, .ap-panel__paper, .ap-panel__roll),
+  .ap-panel:not(.is-held) :is(.ap-panel__board, .ap-panel__sheet, .ap-panel__paper, .ap-panel__roll),
   .ap-panel:not(.is-held) .ap-panel__roll::before,
   .ap-panel:not(.is-held) .ap-panel__roll::after {
     animation: none !important;
-    clip-path: none;
     transform: none;
   }
 }

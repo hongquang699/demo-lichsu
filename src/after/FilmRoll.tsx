@@ -25,7 +25,7 @@ export function FilmRoll({ from = 'left', reel = 'banh', frames }: FilmRollProps
               <span className="ap-frame__num" aria-hidden="true">
                 {(i % frames.length) + 1}
               </span>
-              <img src={f.img} alt="" width={900} height={600} loading="lazy" draggable={false} />
+              <img src={f.img} alt="" width={900} height={600} loading="lazy" decoding="async" draggable={false} />
               <figcaption>{f.label}</figcaption>
             </figure>
           ))}

@@ -44,10 +44,10 @@ export function AfterPhan() {
           <source media="(max-aspect-ratio: 1/1)" srcSet={art('san-phuong-doc.webp')} />
           <img className="ap-hero__art" src={art('san-phuong-nen.webp')} alt="" />
         </picture>
-        {['left', 'right'].map((side) => (
+        {['trai', 'phai'].map((side) => (
           <picture key={side}>
-            <source media="(max-aspect-ratio: 1/1)" srcSet={art('san-phuong-doc-tan.webp')} />
-            <img className={`ap-hero__art ap-hero__tree ap-hero__tree--${side}`} src={art('san-phuong-tan.webp')} alt="" />
+            <source media="(max-aspect-ratio: 1/1)" srcSet={art(`san-phuong-doc-tan-${side}.webp`)} />
+            <img className={`ap-hero__tree ap-hero__tree--${side}`} src={art(`san-phuong-tan-${side}.webp`)} alt="" />
           </picture>
         ))}
         {!LITE && (
@@ -113,7 +113,7 @@ export function AfterPhan() {
       <FilmRoll from="right" frames={film[1]} />
 
       <div ref={spreadRef} className={spreadOn ? 'ap-spread is-on' : 'ap-spread'}>
-        <img className="ap-spread__branch" src={art('canh-phuong.webp')} alt="" width={1000} height={800} loading="lazy" />
+        <img className="ap-spread__branch" src={art('canh-phuong-mo.webp')} alt="" width={1000} height={800} loading="lazy" />
         <section>
           <h2>{s.dong_hanh.heading}</h2>
           <Paras text={s.dong_hanh.body} />

@@ -25,7 +25,9 @@ export function useFilmScroll(rootRef: RefObject<HTMLDivElement>) {
       reel: el.querySelector<HTMLElement>('.ap-film__reel--banh'),
     }));
     let reelR = 1;
+    let endY = 0; // cuộn tới đây là gần hết trang
     const measure = () => {
+      endY = document.documentElement.scrollHeight - window.innerHeight - 80;
       reelR = (rolls[0].reel?.offsetWidth ?? 2) / 2;
       for (const r of rolls) {
         r.setW = r.track.scrollWidth / COPIES;
@@ -49,7 +51,7 @@ export function useFilmScroll(rootRef: RefObject<HTMLDivElement>) {
         idle = window.setTimeout(() => rootRef.current?.classList.remove('is-busy'), 160);
       }
       lastY = y;
-      setAtEnd(window.innerHeight + y >= document.documentElement.scrollHeight - 80);
+      setAtEnd(y >= endY);
       for (const r of rolls) {
         const { near, setW, mid, left, track, reel } = r;
         if (!near || !setW) continue;

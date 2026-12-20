@@ -188,7 +188,7 @@ export function FilmScene() {
     <>
       <Layer place="film">
         <Sky clouds={FILM_CLOUDS} />
-        <img className="sc-branch" src={art('canh-phuong.webp')} alt="" loading="lazy" />
+        <img className="sc-branch" src={art('canh-phuong-mo.webp')} alt="" loading="lazy" />
       </Layer>
       <Petals />
     </>

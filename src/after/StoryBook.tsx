@@ -25,7 +25,7 @@ export function StoryBook({ pages }: { pages: Page[] }) {
               <div className="bk-sheet">
                 <Edges sheets={l - 1} dir={-1} />
                 <Left pages={pages} k={l} single={single} />
-                <i />
+                {turn !== null && <i />}
               </div>
             </div>
           )}
@@ -33,7 +33,7 @@ export function StoryBook({ pages }: { pages: Page[] }) {
             <div className="bk-sheet">
               {r > 0 && <Edges sheets={last - r} dir={1} />}
               <Right pages={pages} k={r} single={single} />
-              <i />
+              {turn !== null && <i />}
             </div>
           </div>
           {/* Dàn chữ trang đầu từ lúc tải trang, để sách tự mở giữa lúc đang cuộn thì không khựng */}

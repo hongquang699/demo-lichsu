@@ -42,13 +42,19 @@
   transform-origin: 50% 0;
 }
 
+.ap-panel__sheet {
+  display: block;
+  overflow: hidden;
+  transform: translateY(-100%); /* chưa mở: hai trục khép sát nhau */
+}
+
 .ap-panel__paper {
   display: flex;
   flex-direction: column;
   align-items: center;
   padding: 0.75em 0 0.8em;
   background: url(/after/giay-cu.webp) 0 0 / 100% 100%;
-  clip-path: inset(0 0 100%); /* chưa mở: hai trục khép sát nhau */
+  transform: translateY(100%);
 }
 
 /* Trục trên */
@@ -180,10 +186,10 @@
 
 /* Đã có người cầm vào: vị trí do --rolled (Panel.tsx) quyết định */
 .ap-panel.is-held .ap-panel__paper {
-  clip-path: inset(0 0 calc(var(--rolled) * 100%));
+  transform: translateY(calc(var(--rolled) * 100%));
 }
 
-.ap-panel.is-held .ap-panel__roll {
+.ap-panel.is-held :is(.ap-panel__sheet, .ap-panel__roll) {
   transform: translateY(calc(var(--rolled) * -100%));
 }
 
@@ -197,7 +203,7 @@
 }
 
 /* Thả cuộn giấy: rơi nhanh dần, chạm đáy nảy hai nhịp rồi cả cuộn đung đưa và đứng yên.
-   ap-unroll và ap-drop phải cùng mốc % và cùng nhịp để trục luôn dính mép giấy. */
+   ap-unroll phải ngược dấu ap-drop, cùng mốc % và cùng nhịp để trục luôn dính mép giấy. */
 .ap-panel.is-in {
   --fall: 3s var(--late, 0s) both;
 }
@@ -210,7 +216,7 @@
   animation: ap-unroll var(--fall);
 }
 
-.ap-panel.is-in .ap-panel__roll {
+.ap-panel.is-in :is(.ap-panel__sheet, .ap-panel__roll) {
   animation: ap-drop var(--fall);
 }
 
@@ -228,27 +234,27 @@
 
 @keyframes ap-unroll {
   0% {
-    clip-path: inset(0 0 100%);
+    transform: translateY(100%);
     animation-timing-function: cubic-bezier(0.4, 0, 0.8, 0.7);
   }
   68% {
-    clip-path: inset(0);
+    transform: none;
     animation-timing-function: cubic-bezier(0.2, 0.6, 0.5, 1);
   }
   77% {
-    clip-path: inset(0 0 6%);
+    transform: translateY(6%);
     animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.4);
   }
   86% {
-    clip-path: inset(0);
+    transform: none;
     animation-timing-function: cubic-bezier(0.2, 0.6, 0.5, 1);
   }
   92% {
-    clip-path: inset(0 0 1.6%);
+    transform: translateY(1.6%);
     animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.4);
   }
   100% {
-    clip-path: inset(0);
+    transform: none;
   }
 }
 

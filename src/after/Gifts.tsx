@@ -13,7 +13,7 @@ export function Gifts({ gifts, fund }: GiftsProps) {
       <ul>
         {gifts.map((g, i) => (
           <li key={i}>
-            <img src={g.img} alt={`${g.who} trao tặng nhà trường`} width={900} height={600} loading="lazy" />
+            <img src={g.img} alt={`${g.who} trao tặng nhà trường`} width={900} height={600} loading="lazy" decoding="async" />
             <div>
               <h3>{g.who}</h3>
               <p>{g.what}</p>
@@ -25,7 +25,7 @@ export function Gifts({ gifts, fund }: GiftsProps) {
       <article>
         <div>
           <h2>{fund.heading}</h2>
-          {fund.img && <img src={fund.img} alt={fund.heading} width={900} height={600} loading="lazy" />}
+          {fund.img && <img src={fund.img} alt={fund.heading} width={900} height={600} loading="lazy" decoding="async" />}
         </div>
         <div>
           <Paras text={fund.body} />

@@ -120,10 +120,13 @@ export function Panel({ line, side, onGrab }: PanelProps) {
     <p ref={ref} className={`ap-panel ap-panel--${side}${held ? ' is-held' : seen ? ' is-in' : ''}`}>
       <span className="ap-sr">{line}</span>
       <span ref={boardRef} className="ap-panel__board" style={{ '--rolled': 0 } as CSSProperties}>
-        <span className="ap-panel__paper" aria-hidden="true">
-          {line.split(' ').map((w, i) => (
-            <span key={i}>{w}</span>
-          ))}
+        {/* Khung trượt lên, tờ giấy trượt xuống đúng bằng thế: giấy đứng yên mà mép dưới khép mở, máy khỏi vẽ lại */}
+        <span className="ap-panel__sheet" aria-hidden="true">
+          <span className="ap-panel__paper">
+            {line.split(' ').map((w, i) => (
+              <span key={i}>{w}</span>
+            ))}
+          </span>
         </span>
         <span className="ap-panel__tassel" />
         <span className="ap-panel__tassel ap-panel__tassel--right" />

@@ -13,6 +13,7 @@
   inset: 0;
   overflow: hidden;
   pointer-events: none;
+  content-visibility: auto; /* ở xa màn hình thì trình duyệt bỏ hẳn cả cảnh, khỏi giữ lớp vẽ */
   container-type: size; /* để hoa rơi hết chiều cao mảng bằng cqh */
 }
 

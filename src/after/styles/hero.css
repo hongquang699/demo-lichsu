@@ -4,6 +4,7 @@
   height: calc(100svh - var(--ap-nav));
   min-height: 520px;
   overflow: hidden;
+  content-visibility: auto;
 }
 
 .ap-hero__art {

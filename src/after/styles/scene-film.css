@@ -2,6 +2,7 @@
 .sc--film {
   --art: calc(var(--band) * 3.4);
   overflow: visible; /* cành phượng đưa theo gió không bị cắt mép */
+  overflow-clip-margin: 24px;
 }
 
 /* Bánh phim nằm bên phải thì lật gương cả cảnh, cành phượng luôn ở phía đối diện */

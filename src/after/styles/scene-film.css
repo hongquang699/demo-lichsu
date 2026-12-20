@@ -1,0 +1,20 @@
+/* ----- Cảnh quanh cuộn phim ----- */
+.sc--film {
+  --art: calc(var(--band) * 3.4);
+  overflow: visible; /* cành phượng đưa theo gió không bị cắt mép */
+}
+
+/* Bánh phim nằm bên phải thì lật gương cả cảnh, cành phượng luôn ở phía đối diện */
+.ap-film--right .sc--film {
+  scale: -1 1;
+}
+
+.ap .sc-branch {
+  position: absolute;
+  top: 8px; /* không chạm câu chữ phía trên */
+  right: -6px;
+  width: calc(var(--band) * 0.95);
+  height: auto;
+  transform-origin: 100% 12%;
+  animation: sc-sway 8s ease-in-out -2s infinite;
+}

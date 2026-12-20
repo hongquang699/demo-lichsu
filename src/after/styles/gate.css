@@ -330,3 +330,19 @@
   font-size: clamp(32px, 3.5vw, 54px);
   line-height: 1.22;
 }
+
+.ap-gate__text ul {
+  margin: 1.2em 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ap-gate__text li {
+  padding: 0.5em 0;
+  border-top: 1px solid var(--ap-ink);
+}
+
+.ap-gate__text a {
+  color: inherit;
+  text-underline-offset: 4px;
+}

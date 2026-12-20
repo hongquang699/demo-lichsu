@@ -1,6 +1,6 @@
 import { type ReactNode } from 'react';
+import { type Page } from './content';
 import { art } from './shared';
-import { STORIES } from './stories';
 
 const LAP = 1.5; // mỗi dải chờm sang dải kế mấy px để không hở khe (khớp với .bk-face)
 
@@ -9,20 +9,21 @@ const LAP = 1.5; // mỗi dải chờm sang dải kế mấy px để không h�
 function Photo({ img }: { img: string }) {
   return (
     <div className="bk-photo">
-      <img src={art(img)} alt="" width={1000} height={750} decoding="sync" draggable={false} />
+      <img src={img} alt="" width={1000} height={750} decoding="sync" draggable={false} />
     </div>
   );
 }
 
-function Words({ i }: { i: number }) {
-  const s = STORIES[i];
+function Words({ page: s }: { page: Page }) {
   return (
     <div className="bk-words">
-      <h2>{s.title}</h2>
-      <p>{s.body}</p>
-      <p className="bk-words__who">
-        {s.name}, {s.klass}
-      </p>
+      {s.head && <h2>{s.name}</h2>}
+      <p>{s.text}</p>
+      {s.end && (
+        <p className="bk-words__who">
+          {s.name}, {s.klass}
+        </p>
+      )}
     </div>
   );
 }
@@ -37,13 +38,19 @@ function Cover() {
   );
 }
 
+interface SideProps {
+  pages: Page[];
+  k: number;
+  single: boolean;
+}
+
 /** Mặt bên trái sau khi lật `k` tờ. */
-export function Left({ k, single }: { k: number; single: boolean }) {
+export function Left({ pages, k, single }: SideProps) {
   return (
     <div className="bk-page bk-page--left">
       {!single && (
         <>
-          <Photo img={STORIES[k - 1].img} />
+          <Photo img={pages[k - 1].img} />
           <span className="bk-num">{k * 2}</span>
         </>
       )}
@@ -52,12 +59,12 @@ export function Left({ k, single }: { k: number; single: boolean }) {
 }
 
 /** Mặt bên phải sau khi lật `k` tờ. */
-export function Right({ k, single }: { k: number; single: boolean }) {
+export function Right({ pages, k, single }: SideProps) {
   if (k === 0) return <Cover />;
   return (
     <div className="bk-page bk-page--right">
-      {single && <Photo img={STORIES[k - 1].img} />}
-      <Words i={k - 1} />
+      {single && <Photo img={pages[k - 1].img} />}
+      <Words page={pages[k - 1]} />
       <span className="bk-num">{single ? k : k * 2 + 1}</span>
     </div>
   );
@@ -82,7 +89,7 @@ export function PageShapes() {
 
 /** Mép các tờ giấy còn lại, so le từng nét mảnh dưới trang. */
 export function Edges({ sheets, dir }: { sheets: number; dir: 1 | -1 }) {
-  return Array.from({ length: 8 + sheets * 2 }, (_, i, n = 8 + sheets * 2 - i) => (
+  return Array.from({ length: 4 + sheets }, (_, i, n = 4 + sheets - i) => (
     <b key={i} style={{ transform: `translate(${dir * n}px, ${n}px)`, background: n % 2 ? '#b48a50' : '#f1deb0' }} />
   ));
 }

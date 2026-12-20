@@ -4,6 +4,7 @@
   --edge: clamp(48px, 3.8vw, 62px); /* mép phim: chữ in mép + hàng lỗ răng */
   --band: calc(var(--shot) + var(--edge) * 2);
   position: relative;
+  isolation: isolate; /* cảnh nền nằm sau dải phim */
   padding: clamp(64px, 7vw, 112px) 0;
   overflow-x: clip;
   touch-action: pan-y pinch-zoom; /* vuốt ngang để kéo phim, vuốt dọc vẫn cuộn trang */
@@ -102,6 +103,6 @@
   content: '';
   position: absolute;
   z-index: -1;
-  inset: 5% 50% 5% -100vw;
+  inset: 8% 50% 8% -100vw;
   background: var(--ap-paper);
 }

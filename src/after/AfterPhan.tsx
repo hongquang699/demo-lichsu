@@ -1,7 +1,10 @@
 import { useRef, type CSSProperties } from 'react';
 import { useVisible } from '../history/hooks';
+import { film, gifts, links, pages, sections as s } from './content';
 import { FilmRoll } from './FilmRoll';
+import { Gifts } from './Gifts';
 import { Panel } from './Panel';
+import { Paras } from './Paras';
 import { DawnScene, DayScene, NightScene } from './Scenes';
 import { art, LITE } from './shared';
 import { StoryBook } from './StoryBook';
@@ -10,7 +13,7 @@ import { useFilmScroll } from './useFilmScroll';
 import './after.css';
 
 /* ---------- Trang "After Phan" ----------
-   Cuộn phim (FRAMES trong FilmRoll.tsx) và cuốn sách (stories.ts) là chỗ của ảnh thật, hiện tạm dùng tranh khắc gỗ giữ chỗ. */
+   Chữ và ảnh lấy từ file db/after-phan.db, xem content.ts. */
 
 const COUPLET = ['Khi ta ở chỉ là nơi đất ở', 'Khi ta đi đất bỗng hoá tâm hồn'];
 
@@ -30,6 +33,7 @@ export function AfterPhan() {
   const rootRef = useRef<HTMLDivElement>(null);
   const [heroRef, heroOn] = useVisible<HTMLElement>(0);
   const [gateRef, gateOn] = useVisible<HTMLElement>(0);
+  const [spreadRef, spreadOn] = useVisible<HTMLDivElement>(0);
   const atEnd = useFilmScroll(rootRef); // cuộn tới cuối trang thì cất nút cuộn đi
   const [auto, setAuto] = useAutoScroll();
 
@@ -38,8 +42,14 @@ export function AfterPhan() {
       <header ref={heroRef} className={`ap-hero${heroOn ? ' is-on' : ''}`}>
         <picture>
           <source media="(max-aspect-ratio: 1/1)" srcSet={art('san-phuong-doc.webp')} />
-          <img className="ap-hero__art" src={art('san-phuong.webp')} alt="" />
+          <img className="ap-hero__art" src={art('san-phuong-nen.webp')} alt="" />
         </picture>
+        {['left', 'right'].map((side) => (
+          <picture key={side}>
+            <source media="(max-aspect-ratio: 1/1)" srcSet={art('san-phuong-doc-tan.webp')} />
+            <img className={`ap-hero__art ap-hero__tree ap-hero__tree--${side}`} src={art('san-phuong-tan.webp')} alt="" />
+          </picture>
+        ))}
         {!LITE && (
           <div className="ap-petals" aria-hidden="true">
             {PETALS.map(([x, delay, dur, size], i) => (
@@ -54,7 +64,7 @@ export function AfterPhan() {
         )}
         <div className="ap-hero__head">
           <h1>After Phan</h1>
-          <p>Viết tiếp những câu chuyện dang dở của tuổi học trò</p>
+          <p>{s.mo_dau.heading}</p>
         </div>
       </header>
 
@@ -72,7 +82,9 @@ export function AfterPhan() {
         <span className="ap-sr">{auto ? 'Tạm dừng' : 'Xem tiếp'}</span>
       </button>
 
-      <FilmRoll />
+      <p className="ap-open">{s.mo_dau.body}</p>
+
+      <FilmRoll frames={film[0]} />
 
       {/* Cổng: hai cuộn thư câu đối hai bên lời mở */}
       <section ref={gateRef} className={`ap-gate${gateOn ? ' is-on' : ''}`}>
@@ -80,67 +92,55 @@ export function AfterPhan() {
         <Panel line={COUPLET[0]} side="left" onGrab={() => setAuto(false)} />
         <Panel line={COUPLET[1]} side="right" onGrab={() => setAuto(false)} />
         <div className="ap-gate__text">
-          <h2>Rời mái trường, mỗi bước chân ngả về muôn nẻo.</h2>
-          <p>
-            Những con đường tưởng như song song, xa cách lại giao cắt, gặp gỡ trong ký ức, trong những giá trị chung và
-            trong tình yêu dành cho mái trường Phan.
-          </p>
-          <p>
-            Mỗi sự gặp gỡ là cơ hội để viết tiếp những câu chuyện còn dang dở của tuổi học trò, để những tình bạn năm
-            nào tiếp tục lớn lên trong những chặng đường mới của cuộc sống.
-          </p>
-          <p>Và cũng có không ít những câu chuyện mới, những mối nhân duyên mới được chấp bút.</p>
+          <h2>{s.ket_noi.heading}</h2>
+          <Paras text={s.ket_noi.body} />
+          <ul>
+            {links.map((l, i) => (
+              <li key={i}>
+                {l.url ? (
+                  <a href={l.url} target="_blank" rel="noreferrer">
+                    {l.text}
+                  </a>
+                ) : (
+                  l.text
+                )}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      <FilmRoll from="right" offset={2} />
+      <FilmRoll from="right" frames={film[1]} />
 
-      <div className="ap-spread">
+      <div ref={spreadRef} className={spreadOn ? 'ap-spread is-on' : 'ap-spread'}>
         <img className="ap-spread__branch" src={art('canh-phuong.webp')} alt="" width={1000} height={800} loading="lazy" />
         <section>
-          <h2>
-            Với nhiều cựu Phanner, trở về không chỉ để tìm lại ký ức tuổi học trò mà còn để cùng nhau viết tiếp câu
-            chuyện mái trường.
-          </h2>
-          <p>
-            Chính sự gắn bó bền bỉ của bao thế hệ học trò đã giúp những câu chuyện học trò không ngừng được tiếp nối, để
-            mỗi thế hệ hôm nay lại có thêm ký ức đẹp và những ước mơ mới được chắp cánh.
-          </p>
+          <h2>{s.dong_hanh.heading}</h2>
+          <Paras text={s.dong_hanh.body} />
         </section>
       </div>
 
-      <FilmRoll reel="hop" offset={4} />
+      <Gifts gifts={gifts} fund={s.quy} />
+
+      <FilmRoll reel="hop" frames={film[2]} />
 
       <section className="ap-night" aria-label="Những câu chuyện">
         <NightScene />
         <div className="ap-night__intro">
-          <h2>
-            Sau khi rời mái trường, dẫu tất bật và bộn bề với muôn vàn trải nghiệm sống, dường như mỗi Phanner vẫn luôn cất
-            giấu <em>một khoảng trời dành riêng cho Phan</em>, cho ký ức về tuổi 17 đầy lưu luyến.
-          </h2>
+          {/* Chữ giữa hai dấu * thì tô vàng */}
+          <h2>{s.cau_chuyen.heading.split('*').map((t, i) => (i % 2 ? <em key={i}>{t}</em> : t))}</h2>
           <div>
-            <p>
-              Mỗi câu chuyện dưới đây là một lát cắt của hành trình trưởng thành, nơi những ký ức cũ được gọi tên bằng tất
-              thảy lòng biết ơn và yêu thương.
-            </p>
-            <p>
-              Chúng tớ sẽ luôn là người lắng nghe, nâng niu và kể lại, để những mảnh ký ức ấy tiếp tục lan toả, chạm đến
-              những trái tim đã, đang và sẽ mang trong mình một phần thanh xuân mang tên Phan.
-            </p>
+            <Paras text={s.cau_chuyen.body} />
           </div>
         </div>
-        <StoryBook />
+        <StoryBook pages={pages} />
       </section>
 
       <footer className="ap-close">
         <DawnScene />
-        <p className="ap-close__big">Thanh xuân có thể khép lại, nhưng hành trình thì vẫn tiếp tục.</p>
-        <p>
-          Dù bạn đi đâu, làm gì, Phan Bội Châu vẫn luôn là một phần thanh xuân không thể quên. Hãy cùng nhau viết tiếp
-          những câu chuyện đẹp còn dang dở.
-        </p>
-        <p>Cảm ơn bạn, vì đã luôn là một phần của Phan Bội Châu.</p>
-        <p className="ap-close__by">Nguyễn Yến Nhi – C1K49</p>
+        <p className="ap-close__big">{s.loi_ket.heading}</p>
+        <Paras text={s.loi_ket.body} />
+        <p className="ap-close__by">Nguyễn Thị Yến Nhi – C1K49</p>
       </footer>
     </div>
   );

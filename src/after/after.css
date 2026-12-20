@@ -4,6 +4,8 @@
 @import './styles/scene-petals.css';
 @import './styles/scene-night.css';
 @import './styles/scene-dawn.css';
+@import './styles/scene-trees.css';
+@import './styles/scene-film.css';
 @import './styles/scene-still.css';
 @import './styles/book.css';
 @import './styles/book-page.css';
@@ -17,6 +19,7 @@
 @import './styles/gate.css';
 @import './styles/film.css';
 @import './styles/spread.css';
+@import './styles/gifts.css';
 @import './styles/night.css';
 @import './styles/close.css';
 @import './styles/responsive.css';

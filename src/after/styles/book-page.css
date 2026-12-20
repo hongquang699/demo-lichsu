@@ -50,13 +50,13 @@
 
 .ap .bk-words h2 {
   margin-bottom: 0.55em;
-  font-size: clamp(27px, 3vw, 48px);
+  font-size: clamp(27px, var(--pw) * 0.066, 48px);
   line-height: 1.18;
   color: var(--ap-son);
 }
 
 .bk-words p {
-  font-size: clamp(18px, 1.65vw, 26px);
+  font-size: clamp(17px, var(--pw) * 0.036, 26px); /* theo bề ngang trang, trang nhỏ thì chữ nhỏ theo */
   line-height: 1.62;
 }
 

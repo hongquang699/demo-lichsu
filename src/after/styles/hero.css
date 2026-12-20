@@ -67,3 +67,14 @@
     transform: translate3d(34px, 76svh, 0) rotate(430deg);
   }
 }
+
+/* Câu đầu tiên của lời dẫn, đứng một mình trước khi phim chạy */
+.ap .ap-open {
+  padding: clamp(56px, 7vw, 120px) var(--ap-gutter) 0;
+  font-family: var(--ap-display);
+  font-size: clamp(28px, 4vw, 64px);
+  line-height: 1.2;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--ap-son);
+}

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from 'react';
 import { prefersReducedMotion, useInView, useMediaQuery } from '../history/hooks';
-import { art, LITE } from './shared';
-import { LAST, STORIES } from './stories';
+import { type Page } from './content';
+import { LITE } from './shared';
 
 const SEGS = LITE ? 1 : 12; // số dải dọc ghép thành tờ giấy: càng nhiều tờ giấy càng cong mượt
 const CURL = 0.5; // mép ngoài đi trước gáy bao nhiêu: 0 là tấm bìa phẳng
@@ -12,7 +12,8 @@ const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
 const ease = (t: number) => 0.5 - Math.cos(Math.PI * t) / 2;
 
 /** Lật sách: vẽ tờ giấy đang lật, nút bấm và kéo mép giấy. `at` là số tờ đã lật, `turn` là tờ đang lật. */
-export function useBookTurn() {
+export function useBookTurn(pages: Page[]) {
+  const last = pages.length;
   const single = useMediaQuery('(max-width: 760px)');
   const [at, setAt] = useState(() => (prefersReducedMotion() ? 1 : 0));
   const [turn, setTurn] = useState<number | null>(null); // đang lật tờ thứ mấy
@@ -91,7 +92,7 @@ export function useBookTurn() {
 
   const go = (dir: 1 | -1) => {
     const b = dir > 0 ? at : at - 1;
-    if (turn !== null || b < 0 || b >= LAST) return;
+    if (turn !== null || b < 0 || b >= last) return;
     if (prefersReducedMotion()) {
       setAt(at + dir);
       return;
@@ -109,14 +110,14 @@ export function useBookTurn() {
   useEffect(() => {
     if (!seen) return;
     // Tải và giải nén sẵn ảnh các trang sau để lật tới không bị trắng
-    for (const s of STORIES) {
+    for (const s of pages) {
       const img = new Image();
-      img.src = art(s.img);
+      img.src = s.img;
       img.decode().catch(() => {}); // ảnh hỏng thì trang tự hiện khung trống như thường
     }
     const t = setTimeout(() => openRef.current(), 600);
     return () => clearTimeout(t);
-  }, [seen]);
+  }, [seen, pages]);
 
   /* ----- Kéo mép giấy bằng chuột hoặc ngón tay ----- */
   const at01 = (x: number) => {
@@ -126,7 +127,7 @@ export function useBookTurn() {
   };
   const down = (dir: 1 | -1) => (e: PointerEvent<HTMLDivElement>) => {
     const b = dir > 0 ? at : at - 1;
-    if (turn !== null || b < 0 || b >= LAST || e.button !== 0) return;
+    if (turn !== null || b < 0 || b >= last || e.button !== 0) return;
     if (prefersReducedMotion()) return go(dir);
     e.currentTarget.setPointerCapture(e.pointerId);
     p.current = dir > 0 ? 0 : 1;

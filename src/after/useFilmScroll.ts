@@ -16,6 +16,7 @@ export function useFilmScroll(rootRef: RefObject<HTMLDivElement>) {
     const rolls = [...(rootRef.current?.querySelectorAll<HTMLElement>('.ap-film') ?? [])].map((el) => ({
       el,
       near: false, // dải ở gần màn hình mới phải trượt
+      setW: 0, // độ dài một dãy ảnh
       mid: 0, // vị trí cuộn lúc dải nằm giữa màn hình: khi đó dải chiếu đúng những ảnh mở đầu của nó
       pulled: 0, // đã kéo tay thêm bao nhiêu px
       speed: 0, // thả tay thì phim trôi tiếp: px mỗi mili giây
@@ -23,12 +24,11 @@ export function useFilmScroll(rootRef: RefObject<HTMLDivElement>) {
       track: el.querySelector<HTMLElement>('.ap-film__track')!,
       reel: el.querySelector<HTMLElement>('.ap-film__reel--banh'),
     }));
-    let setW = 0;
     let reelR = 1;
     const measure = () => {
-      setW = rolls[0].track.scrollWidth / COPIES;
       reelR = (rolls[0].reel?.offsetWidth ?? 2) / 2;
       for (const r of rolls) {
+        r.setW = r.track.scrollWidth / COPIES;
         const box = r.el.getBoundingClientRect();
         r.mid = box.top + window.scrollY + box.height / 2 - window.innerHeight / 2;
       }
@@ -50,10 +50,9 @@ export function useFilmScroll(rootRef: RefObject<HTMLDivElement>) {
       }
       lastY = y;
       setAtEnd(window.innerHeight + y >= document.documentElement.scrollHeight - 80);
-      if (!setW) return;
       for (const r of rolls) {
-        const { near, mid, left, track, reel } = r;
-        if (!near) continue;
+        const { near, setW, mid, left, track, reel } = r;
+        if (!near || !setW) continue;
         if (r.speed) {
           r.pulled += r.speed * dt;
           r.speed *= Math.exp(-dt / 320);

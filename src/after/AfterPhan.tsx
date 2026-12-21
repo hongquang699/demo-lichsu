@@ -5,7 +5,8 @@ import { FilmRoll } from './FilmRoll';
 import { Gifts } from './Gifts';
 import { Panel } from './Panel';
 import { Paras } from './Paras';
-import { DawnScene, DayScene, NightScene } from './Scenes';
+import { Fleuron } from '../history/Ornament';
+import { DawnScene, DayScene, NightScene, SpreadScene } from './Scenes';
 import { art, LITE } from './shared';
 import { StoryBook } from './StoryBook';
 import { useAutoScroll } from './useAutoScroll';
@@ -113,9 +114,11 @@ export function AfterPhan() {
       <FilmRoll from="right" frames={film[1]} />
 
       <div ref={spreadRef} className={spreadOn ? 'ap-spread is-on' : 'ap-spread'}>
+        <SpreadScene />
         <img className="ap-spread__branch" src={art('canh-phuong-mo.webp')} alt="" width={1000} height={800} loading="lazy" />
         <section>
           <h2>{s.dong_hanh.heading}</h2>
+          <Fleuron className="ap-spread__orn" />
           <Paras text={s.dong_hanh.body} />
         </section>
       </div>

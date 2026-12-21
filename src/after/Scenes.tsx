@@ -85,7 +85,7 @@ const NIGHT_TREES = [
 ];
 
 /** Một nhóm chuyển động, chỉ chạy khi đang hiện trên màn hình. */
-function Layer({ place, children }: { place: 'top' | 'bottom' | 'left' | 'right' | 'film'; children: ReactNode }) {
+function Layer({ place, children }: { place: 'top' | 'bottom' | 'left' | 'right' | 'film' | 'spread'; children: ReactNode }) {
   const [ref, on] = useVisible<HTMLDivElement>(0);
   return (
     <div ref={ref} className={`sc sc--${place}${on ? ' is-on' : ''}`} aria-hidden="true">
@@ -195,6 +195,32 @@ export function FilmScene() {
   );
 }
 
+/** Mây quanh trang văn: [cách mép trên % bề ngang khung, bề ngang %, giây đi hết, đã đi được bao nhiêu phần] */
+const SPREAD_CLOUDS = [
+  [1.5, 13, 120, 0.15],
+  [22, 10, 100, 0.6],
+];
+
+/** Quanh trang văn "đồng hành": mây, chim bay ngang, hoa phượng rơi dưới cành (chỉ nửa phải, không đè chữ). */
+export function SpreadScene() {
+  return (
+    <Layer place="spread">
+      <Sky clouds={SPREAD_CLOUDS} />
+      <div className="sc-spread-fall">
+        {[0, 1].flatMap((k) =>
+          PETALS.map(([x, dur, delay, size], i) => (
+            <i
+              key={`${k}-${i}`}
+              className="sc-petal"
+              style={css({ left: `${x + k * 40}%`, width: size, '--t': `${dur - 6 + k * 3}s`, '--d': `${-delay - k * 7}s` })}
+            />
+          )),
+        )}
+      </div>
+    </Layer>
+  );
+}
+
 export function NightScene() {
   return (
     <>
@@ -236,6 +262,8 @@ export function DawnScene() {
   return (
     <>
       <Layer place="bottom">
+        {/* Ánh nắng nằm sau tranh: chỉ lộ ra ở khoảng trời trong suốt, đồi và mặt trời trong tranh che phần dưới */}
+        <i className="sc-sun" />
         <img className="sc-dawn" src={art('binh-minh.webp')} alt="" loading="lazy" />
         {['left', 'right'].map((side) => (
           <div key={side} className={`sc-side sc-side--${side}`}>

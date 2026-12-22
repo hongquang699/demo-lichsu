@@ -1,0 +1,254 @@
+/* ----- Cảnh 6: đêm hội khóa ----- */
+.lt {
+  height: 245svh;
+  background: var(--ap-ink);
+  color: var(--ap-paper);
+}
+
+.lt__stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip; /* không dùng hidden: tab tới ảnh ở xa thì trình duyệt sẽ tự cuộn khung này */
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+}
+
+.lt__stage.is-held {
+  cursor: grabbing;
+}
+
+.lt__track,
+.lt__back {
+  position: absolute;
+  inset: 0 auto 0 0;
+}
+
+/* Chỉ giữ lớp riêng khi cảnh đang hiện */
+.lt.is-on :is(.lt__track, .lt__back, .lt__photo) {
+  will-change: transform;
+}
+
+.lt__wires {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+
+.lt__rope {
+  fill: none;
+  stroke: #6d8dc2;
+  stroke-width: 3;
+}
+
+.lt__post,
+.lt__turf {
+  fill: var(--ap-night);
+}
+
+.lt__grain {
+  fill: #35588f;
+}
+
+.lt__glint {
+  fill: var(--ap-wall);
+  opacity: 0;
+  transition: opacity 900ms 900ms;
+}
+
+.lt.is-lit .lt__glint {
+  opacity: 0.75;
+}
+
+.lt__thread {
+  fill: none;
+  stroke: #27497f;
+  stroke-width: 1.5;
+}
+
+.lt__back circle {
+  fill: #b9963f;
+}
+
+.ap .lt__title {
+  position: absolute;
+  left: var(--ap-gutter);
+  top: 27svh;
+  color: var(--ap-gold);
+  font-size: min(16vw, 31svh);
+  font-weight: 800;
+  line-height: 0.88;
+}
+
+.lt__hint {
+  position: absolute;
+  left: var(--ap-gutter);
+  bottom: 3.2svh;
+  font-family: var(--ap-hand);
+  font-size: clamp(19px, 1.5vw, 26px);
+  -webkit-text-stroke: 0.4em var(--ap-night); /* vệt sáng dưới sân không cắt ngang chữ */
+  paint-order: stroke;
+  pointer-events: none;
+}
+
+/* ----- Bóng đèn: cỡ chữ là cỡ bóng ----- */
+.ap .lt__bulb {
+  position: absolute;
+  width: max(1.3em, 44px);
+  height: max(1.6em, 48px);
+  margin: -0.1em 0 0 calc(max(1.3em, 44px) / -2);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.lt__bulb svg {
+  position: absolute;
+  left: 50%;
+  top: 0.1em;
+  width: 4.4em;
+  margin: -1.45em 0 0 -2.2em; /* đui đèn chạm dây */
+  pointer-events: none;
+  overflow: visible;
+}
+
+.lt__bulb path {
+  transition: opacity 160ms, fill 160ms, transform 420ms var(--ap-out);
+  transition-delay: inherit;
+}
+
+.lt__cap {
+  fill: var(--ap-night);
+}
+
+.lt__glass {
+  fill: #3d6199;
+}
+
+.lt__coil {
+  fill: none;
+  stroke: var(--ap-son);
+  stroke-width: 2;
+  opacity: 0;
+}
+
+:is(.lt__rays, .lt__glare) {
+  fill: var(--ap-gold);
+  opacity: 0;
+  transform: scale(0.6);
+}
+
+.is-lit .lt__bulb:not(.is-off) .lt__glass {
+  fill: var(--ap-gold);
+}
+
+.is-lit .lt__bulb:not(.is-off) :is(.lt__rays, .lt__coil) {
+  opacity: 1;
+  transform: none;
+}
+
+.is-lit .lt__bulb.is-hot:not(.is-off) path {
+  transition-delay: 0s;
+}
+
+.is-lit .lt__bulb.is-hot:not(.is-off) .lt__glare {
+  opacity: 1;
+  transform: none;
+}
+
+.is-lit .lt__bulb.is-hot:not(.is-off) .lt__glass {
+  fill: #fff3b8;
+}
+
+/* ----- Ảnh kẹp trên dây ----- */
+.lt__photo {
+  position: absolute;
+  padding-top: 26px;
+  transform-origin: 50% 0;
+  cursor: pointer;
+}
+
+.lt__stage.is-held .lt__photo {
+  cursor: grabbing;
+}
+
+.lt__peg {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: -14px;
+  width: 24px;
+  margin-left: -12px;
+  fill: var(--ap-wall);
+}
+
+.lt__pin {
+  fill: var(--ap-son);
+}
+
+.lt__photo button {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: inherit;
+}
+
+/* Tắt bóng phía trên thì tấm ảnh chìm vào bóng tối */
+.lt__photo button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--ap-night);
+  opacity: 0;
+  transition: opacity 300ms;
+}
+
+.lt__photo.is-dim button::after {
+  opacity: 0.55;
+}
+
+.lt__photo .ap-print {
+  box-shadow: 7px 9px 0 var(--ap-night);
+}
+
+.lt__photo figcaption {
+  font-size: clamp(17px, 1.6vw, 28px);
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .ap .lt__title {
+    top: 3svh;
+    font-size: min(17vw, 11svh);
+    line-height: 1;
+  }
+
+  .lt__title br {
+    display: none;
+  }
+}
+
+/* Tắt chuyển động: dây ảnh là một dải kéo ngang bình thường, có đủ mọi tấm */
+@media (prefers-reduced-motion: reduce) {
+  .lt {
+    height: auto;
+  }
+
+  .lt__stage {
+    position: relative;
+    overflow: auto hidden;
+    touch-action: auto;
+    cursor: auto;
+  }
+
+  .lt__hint {
+    position: sticky;
+    display: inline-block;
+    top: 93svh;
+    bottom: auto;
+  }
+}

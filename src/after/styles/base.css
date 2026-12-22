@@ -1,22 +1,27 @@
 /* ---------- Trang After Phan: tranh khắc gỗ in bằng màu trường Phan ----------
-   Vàng tường vôi và xanh dương logo đứng thành mảng lớn như ván in, không dùng chuyển sắc.
-   Đỏ phượng cho tiêu đề và hoa, trắng áo dài làm nền giấy. Xanh lá chỉ có trong tranh. */
+   Mảng màu phẳng như ván in, không chuyển sắc, không bóng mờ. Chữ Grenze có nét vát như khắc dao, Alegreya để đọc dài,
+   Patrick Hand là chữ viết tay trên ảnh. */
 :root:has(.page--after) {
-  --ap-paper: #fcf7e6; /* trùng nền tranh trong public/after, đổi thì phải xuất lại tranh */
+  --ap-paper: #fcf7e6; /* trùng nền các bức tranh, đổi thì phải xuất lại tranh */
   --ap-ink: #15305a; /* xanh dương logo, biển cổng */
+  --ap-night: #0d2145; /* mực đậm hơn một nấc: trời đêm */
   --ap-son: #c02a1b; /* đỏ phượng, ngọn lửa trên logo */
   --ap-wall: #f2c243; /* vàng tường vôi dãy nhà học */
-  --ap-gold: #ffd54a; /* vàng logo, dùng trên nền xanh */
-  --ap-display: 'Yeseva One', 'Old Standard TT', Georgia, serif;
-  --ap-text: 'Old Standard TT', 'Noto Serif', Georgia, serif;
-  --ap-gutter: clamp(20px, 5vw, 80px);
+  --ap-gold: #ffd54a; /* vàng logo, dùng trên nền tối */
+  --ap-leaf: #2f6f49; /* xanh lá trong tranh */
+  --ap-display: 'Grenze', 'Alegreya', Georgia, serif;
+  --ap-text: 'Alegreya', 'Noto Serif', Georgia, serif;
+  --ap-hand: 'Patrick Hand', 'Segoe Print', cursive;
+  --ap-gutter: clamp(20px, 6vw, 104px);
   --ap-nav: 56px;
+  --ap-out: cubic-bezier(0.16, 1, 0.3, 1);
   background: var(--ap-ink);
   scrollbar-color: var(--ap-son) var(--ap-ink);
 }
 
-/* Thanh chuyển trang: nẹp mực phía trên bức tranh */
 :root:has(.page--after) .site-nav {
+  position: relative;
+  z-index: 5;
   max-width: none;
   height: var(--ap-nav);
   padding: 0 calc(var(--ap-gutter) - 14px);
@@ -28,7 +33,6 @@
 :root:has(.page--after) .site-nav__link {
   border-radius: 0;
   color: var(--ap-paper);
-  white-space: nowrap;
 }
 
 :root:has(.page--after) .site-nav__link.is-active {
@@ -46,8 +50,12 @@
   background: var(--ap-paper);
   color: var(--ap-ink);
   font-family: var(--ap-text);
-  font-size: clamp(19px, 1.45vw, 24px);
-  line-height: 1.6;
+  font-size: clamp(19px, 1.35vw, 23px);
+  line-height: 1.55;
+}
+
+.ap > :is(section, header, footer) {
+  position: relative;
 }
 
 .ap ::selection {
@@ -61,12 +69,17 @@
   box-shadow: 0 0 0 3px var(--ap-ink);
 }
 
-.ap h1,
-.ap h2 {
+.ap :is(h1, h2, h3) {
   margin: 0;
   font-family: var(--ap-display);
-  font-weight: 400;
+  font-weight: 700;
+  line-height: 1.12;
   text-wrap: balance;
+}
+
+/* Tiêu đề là cả một câu dài */
+.ap h2 {
+  font-size: clamp(32px, 3.7vw, 60px);
 }
 
 .ap p {
@@ -79,28 +92,20 @@
   text-indent: 1.6em;
 }
 
+.ap figure {
+  margin: 0;
+}
+
 .ap img {
   display: block;
+  max-width: none;
 }
 
-/* Mép mảng màu nham nhở như vết đục trên ván gỗ, thay cho đường cắt thẳng */
-.ap-gate::before,
-.ap-gate::after,
-.ap-night::before,
-.ap-night::after {
-  content: '';
-  position: absolute;
-  z-index: 1;
-  inset: -1px 0 auto;
-  height: 26px;
-  background: url(https://02hy9hamro1ff2un.public.blob.vercel-storage.com/after/mep-giay.svg) repeat-x; /* tô sẵn màu mảng kế bên: dùng mask thì lật sách bị nặng */
-  pointer-events: none;
-}
-
-.ap-gate::after,
-.ap-night::after {
-  inset: auto 0 -1px;
-  transform: scaleY(-1);
+.ap button {
+  font: inherit;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
 }
 
 .ap-sr {
@@ -110,4 +115,14 @@
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  :root:has(.page--after) .site-nav {
+    padding-inline: 6px;
+  }
+
+  :root:has(.page--after) .site-nav__link {
+    padding-inline: 9px;
+  }
 }

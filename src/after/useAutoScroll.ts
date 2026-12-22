@@ -1,34 +1,39 @@
 import { useEffect, useState } from 'react';
+import { prefersReducedMotion } from '../history/hooks';
 
-const AUTO_SPEED = 60; // px mỗi giây khi tự cuộn
+const AUTO_SPEED = 90; // px mỗi giây khi tự cuộn
 
+/** Trang tự chạy như cuốn phim: mở ra một nhịp rồi tự cuộn chậm xuống. Người xem lăn chuột, chạm, bấm phím
+    hay cầm vào một thứ trên trang thì dừng, để họ chơi; nút ở góc phải (`data-auto`) cho chạy tiếp. */
 export function useAutoScroll() {
   const [auto, setAuto] = useState(false);
 
-  // Trang tự chạy như cuốn phim: mở ra một nhịp rồi bắt đầu cuộn (trừ khi người xem tắt chuyển động)
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (prefersReducedMotion()) return;
     let t = 0;
     const off = () => {
       clearTimeout(t);
       window.removeEventListener('scroll', wait);
       window.removeEventListener('touchmove', wait);
+      window.removeEventListener('pointerdown', off);
+      window.removeEventListener('keydown', off);
     };
-    // Người xem đang tự cuộn thì chờ ngớt tay rồi mới chạy, không huỷ hẳn
+    // Người xem đang tự cuộn thì chờ ngớt tay rồi mới chạy; đã bấm vào thứ gì thì thôi hẳn
     const wait = () => {
       clearTimeout(t);
       t = window.setTimeout(() => {
         off();
         setAuto(true);
-      }, 1500);
+      }, 3500);
     };
     window.addEventListener('scroll', wait, { passive: true });
     window.addEventListener('touchmove', wait, { passive: true });
+    window.addEventListener('pointerdown', off);
+    window.addEventListener('keydown', off);
     wait();
     return off;
   }, []);
 
-  // Tự cuộn chậm xuống; người đọc tự cuộn, bấm phím hoặc tới cuối trang thì dừng
   useEffect(() => {
     if (!auto) return;
     let raf = 0;
@@ -36,10 +41,7 @@ export function useAutoScroll() {
     let y = window.scrollY; // giữ phần lẻ của pixel, nếu không trang đứng yên ở tốc độ thấp
     const step = (now: number) => {
       // Trang lệch khỏi chỗ vừa đặt: người xem đang kéo thanh cuộn, nhường cho họ
-      if (Math.abs(window.scrollY - y) > 2) {
-        setAuto(false);
-        return;
-      }
+      if (Math.abs(window.scrollY - y) > 2) return setAuto(false);
       y += (Math.min(now - last, 100) / 1000) * AUTO_SPEED; // quay lại tab thì không nhảy bù một đoạn dài
       last = now;
       window.scrollTo(0, y);
@@ -47,18 +49,15 @@ export function useAutoScroll() {
       else raf = requestAnimationFrame(step);
     };
     raf = requestAnimationFrame(step);
-    // Chạm/phím trên một nút để chính nút đó xử lý, không thì sự kiện này dừng rồi click lại bật
+    // Bấm đúng nút tự cuộn thì để nút đó xử lý, không thì vừa dừng ở đây click lại bật lên
     const stop = (e: Event) => {
-      if (!(e.target instanceof Element && e.target.closest('button'))) setAuto(false);
+      if (!(e.target instanceof Element && e.target.closest('[data-auto]'))) setAuto(false);
     };
-    window.addEventListener('wheel', stop, { passive: true });
-    window.addEventListener('touchstart', stop, { passive: true });
-    window.addEventListener('keydown', stop);
+    const events = ['wheel', 'touchstart', 'pointerdown', 'keydown'] as const;
+    for (const n of events) window.addEventListener(n, stop, { passive: true });
     return () => {
       cancelAnimationFrame(raf);
-      window.removeEventListener('wheel', stop);
-      window.removeEventListener('touchstart', stop);
-      window.removeEventListener('keydown', stop);
+      for (const n of events) window.removeEventListener(n, stop);
     };
   }, [auto]);
 

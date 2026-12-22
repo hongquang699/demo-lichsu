@@ -1,0 +1,163 @@
+/* ----- Cảnh cuối: bình minh ----- */
+.dawn {
+  --rise: clamp(0, var(--p, 0) / 0.62, 1);
+  height: 260svh;
+}
+
+.dawn__stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--ap-night);
+}
+
+/* Tranh 2000 × 1000; chân trời ở 68,6% chiều cao */
+.dawn__world {
+  --w: max(100vw, 130svh);
+  position: absolute;
+  left: calc(50% - var(--w) / 2);
+  bottom: calc(var(--w) * -0.03);
+  width: var(--w);
+  aspect-ratio: 2;
+}
+
+.dawn__glow {
+  --w: max(100vw, 130svh);
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--w) * (0.157 - 0.03));
+}
+
+/* Quầng sáng: bốn đĩa màu phẳng, đĩa sau nở chậm hơn đĩa trước, đĩa giấy cuối cùng phủ kín trời */
+.dawn__glow i {
+  --k: clamp(0, (var(--p, 0) - var(--from)) / var(--span), 1);
+  position: absolute;
+  width: 300vmax;
+  height: 300vmax;
+  left: -150vmax;
+  top: -150vmax;
+  border-radius: 50%;
+  background: var(--c);
+  transform: scale(calc(var(--k) * var(--k)));
+}
+
+.dawn__glow i:nth-child(1) {
+  --c: #7c2a35;
+  --from: 0.02;
+  --span: 0.5;
+}
+
+.dawn__glow i:nth-child(2) {
+  --c: #d9542f;
+  --from: 0.1;
+  --span: 0.52;
+}
+
+.dawn__glow i:nth-child(3) {
+  --c: #f6cf6a;
+  --from: 0.18;
+  --span: 0.54;
+}
+
+.dawn__glow i:nth-child(4) {
+  --c: var(--ap-paper);
+  --from: 0.27;
+  --span: 0.55;
+}
+
+.dawn__sun,
+.dawn__land,
+.dawn__dark {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Mặt trời trồi lên sau đồng cỏ: khung đứng yên và cắt ở chân trời, tranh bên trong trượt lên */
+.dawn__sun {
+  overflow: hidden;
+  clip-path: polygon(0 -60%, 100% -60%, 100% 63%, 58% 66%, 58% 69%, 42% 69%, 42% 66%, 0 63%);
+  cursor: pointer;
+}
+
+.dawn__sun img {
+  width: 100%;
+  transform: translateY(calc((1 - var(--rise)) * 24%));
+}
+
+.dawn__land {
+  clip-path: polygon(0 62%, 42% 66%, 42% 68.5%, 58% 68.5%, 58% 66%, 100% 62%, 100% 100%, 0 100%);
+}
+
+.dawn__dark {
+  top: 68.6%;
+  height: 31.4%;
+  background: var(--ap-night);
+  opacity: calc(0.82 - var(--rise) * 0.82);
+  pointer-events: none;
+}
+
+/* Vết đục trong tranh là khoảng trống: lót màu cỏ để mặt trời không lọt qua */
+.dawn__world::before {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  inset: 68.6% 0 0;
+  background: #fbf0c6;
+}
+
+.dawn__text {
+  position: absolute;
+  inset: 9svh var(--ap-gutter) auto;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  --o: clamp(0, (var(--p, 0) - 0.62) * 6, 1);
+  opacity: var(--o);
+  transform: translateY(calc((1 - var(--o)) * 40px));
+  pointer-events: none;
+}
+
+.dawn__text h2 {
+  max-width: 17em;
+  margin-bottom: 0.35em;
+  color: var(--ap-son);
+  font-size: min(4.6vw, 8.4svh);
+}
+
+.dawn__text p {
+  max-width: 40em;
+}
+
+.ap .dawn__text p {
+  text-indent: 0;
+}
+
+.dawn__by {
+  margin-top: 0.4em !important;
+  font-family: var(--ap-hand);
+  font-size: 1.15em;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .dawn__world,
+  .dawn__glow {
+    --w: 100svh;
+  }
+
+  .dawn__text {
+    inset-block-start: 8svh;
+  }
+
+  .dawn__text h2 {
+    font-size: min(9.4vw, 5.4svh);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dawn {
+    height: auto;
+  }
+}

@@ -1,0 +1,315 @@
+/* ----- Mép ván khắc ----- */
+.ap-edge {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  width: 100%;
+  height: 26px;
+  pointer-events: none;
+}
+
+.ap-edge--top {
+  top: -1px;
+}
+
+.ap-edge--bottom {
+  bottom: -1px;
+  transform: scaleY(-1);
+}
+
+/* ----- Nút khắc gỗ: mảng màu phẳng, bấm thì lún xuống ----- */
+.ap-btn {
+  padding: 0.5em 1.1em;
+  border: 0;
+  background: var(--ap-son);
+  color: var(--ap-paper);
+  font-family: var(--ap-display);
+  font-weight: 600;
+  line-height: 1.2;
+  box-shadow: 0 5px 0 var(--ap-ink);
+  transition: transform 140ms var(--ap-out), box-shadow 140ms var(--ap-out);
+}
+
+.ap .ap-btn {
+  color: var(--ap-paper);
+}
+
+.ap-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--ap-ink);
+}
+
+.ap-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* ----- Tấm ảnh rửa: viền giấy trắng, chú thích viết tay bên dưới ----- */
+.ap-print {
+  --rim: 0.6em;
+  padding: var(--rim) var(--rim) 0;
+  background: #fffdf6;
+  color: var(--ap-ink);
+  box-shadow: 0 0 0 1px rgb(21 48 90 / 0.16), 5px 7px 0 rgb(13 33 69 / 0.28);
+  user-select: none;
+}
+
+.ap-print img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  background: #e8dcc0;
+}
+
+.ap-print figcaption {
+  padding: 0.4em 0.2em 0.55em;
+  font-family: var(--ap-hand);
+  line-height: 1.2;
+  text-align: center;
+}
+
+/* ----- Xem ảnh lớn ----- */
+.ap-box {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  padding: 16px;
+  border: 0;
+  background: none;
+  overflow: hidden;
+}
+
+.ap-box[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+.ap-box::backdrop {
+  background: rgb(13 33 69 / 0.9);
+}
+
+.ap-box .ap-print {
+  --rim: clamp(8px, 1.2vw, 18px);
+  width: min(1000px, 92vw, 118svh);
+  touch-action: pan-y;
+}
+
+.ap-box figcaption {
+  font-size: clamp(20px, 2vw, 28px);
+}
+
+.ap-box__nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ap-paper);
+}
+
+.ap-box__nav span {
+  min-width: 4em;
+  text-align: center;
+}
+
+.ap .ap-box__nav button {
+  min-width: 48px;
+  height: 48px;
+  padding: 0 16px;
+  border: 2px solid var(--ap-paper);
+  background: none;
+  color: var(--ap-paper);
+}
+
+.ap .ap-box__nav button:hover {
+  background: var(--ap-paper);
+  color: var(--ap-ink);
+}
+
+.ap-box__nav svg {
+  display: block;
+  width: 18px;
+  margin: auto;
+}
+
+/* ----- Cánh hoa bay trên mọi cảnh ----- */
+.ap-petals {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ----- Cành mục lục ----- */
+.ap-stem {
+  position: fixed;
+  z-index: 30;
+  right: 18px;
+  top: 50%;
+  display: grid;
+  justify-items: end;
+  gap: 18px;
+  color: var(--ap-ink);
+  --rim: var(--ap-paper);
+  transform: translateY(-50%);
+  transition: color 400ms;
+}
+
+.ap-stem.is-night {
+  --rim: var(--ap-night);
+  color: var(--ap-paper);
+}
+
+.ap-stem ol {
+  --step: 40px;
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ap-stem ol::before {
+  content: '';
+  position: absolute;
+  right: 21px;
+  top: calc(var(--step) / 2);
+  bottom: calc(var(--step) / -2);
+  width: 2px;
+  background: currentColor;
+  box-shadow: 0 0 0 1px var(--rim); /* viền ngược màu: trời đang đổi từ đêm sang ngày vẫn thấy cành */
+}
+
+.ap-stem li {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.ap-stem li button {
+  position: relative;
+  width: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: var(--step);
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--ap-display);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.ap-stem li svg {
+  width: 20px;
+  margin-right: 22px;
+  overflow: visible;
+  fill: currentColor;
+  stroke: var(--rim);
+  stroke-width: 2;
+  paint-order: stroke;
+  transform-origin: 100% 50%;
+  transform: rotate(18deg) scale(0.8);
+  transition: transform 300ms var(--ap-out);
+}
+
+/* Lá mọc so le hai bên cành */
+.ap-stem li:nth-child(even) svg {
+  margin-right: 2px;
+  transform-origin: 0 50%;
+  transform: rotate(-18deg) scale(-0.8, 0.8);
+}
+
+.ap-stem li span {
+  position: absolute;
+  right: 100%;
+  padding: 3px 10px;
+  margin-right: 8px;
+  background: var(--ap-ink);
+  color: var(--ap-paper);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(8px);
+  transition: opacity 200ms, transform 300ms var(--ap-out);
+  pointer-events: none;
+}
+
+.ap-stem.is-night li span {
+  background: var(--ap-paper);
+  color: var(--ap-ink);
+}
+
+.ap-stem li button:is(:hover, :focus-visible) span {
+  opacity: 1;
+  transform: none;
+}
+
+.ap-stem li button:hover svg {
+  transform: rotate(0) scale(1);
+}
+
+.ap-stem li:nth-child(even) button:hover svg {
+  transform: rotate(0) scale(-1, 1);
+}
+
+.ap-stem__petal {
+  position: absolute;
+  right: 9px;
+  top: 7px;
+  width: 26px;
+  fill: var(--ap-son);
+  stroke: var(--ap-paper);
+  stroke-width: 3;
+  pointer-events: none;
+  transform: translateY(calc(var(--now) * var(--step))) rotate(calc(var(--now) * 40deg - 20deg));
+  transition: transform 900ms var(--ap-out);
+}
+
+.ap-stem__auto {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ap-son);
+  box-shadow: 0 0 0 2px var(--ap-paper);
+}
+
+.ap-stem__auto svg {
+  display: block;
+  width: 16px;
+  margin: auto;
+  fill: var(--ap-paper);
+}
+
+/* Màn hình hẹp: chữ cần chỗ, chỉ giữ nút tự cuộn */
+@media (max-width: 1100px), (max-height: 560px) {
+  .ap-stem {
+    top: auto;
+    right: 14px;
+    bottom: calc(14px + env(safe-area-inset-bottom));
+    transform: none;
+  }
+
+  .ap-stem ol {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ap *,
+  .ap *::before,
+  .ap *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Máy đuối (pace.ts): dừng các chuyển động nền lặp mãi, giữ lại mọi thứ người xem chạm được */
+.ap.is-lite :is(.rd__leaves, .tr__crown, .tr__fronds, .tr__cloud, .sk__stars i, .sk__meteor, .sk__crown) {
+  animation: none;
+}

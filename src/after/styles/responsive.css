@@ -47,12 +47,12 @@
 @media (max-width: 600px) {
   /* Điện thoại chỉ thấy đoạn giữa tranh: dùng bản cắt sẵn, cùng độ nét mà nhẹ bằng nửa */
   .ap-gate {
-    background-image: url(/after/ngay-san-nho.webp), url(/after/ngay-troi-nho.webp);
+    background-image: url(https://02hy9hamro1ff2un.public.blob.vercel-storage.com/after/ngay-san-nho.webp), url(https://02hy9hamro1ff2un.public.blob.vercel-storage.com/after/ngay-troi-nho.webp);
     background-size: 600px auto;
   }
 
   .ap-night {
-    background-image: url(/after/dem-san-nho.webp), url(/after/dem-troi-nho.webp);
+    background-image: url(https://02hy9hamro1ff2un.public.blob.vercel-storage.com/after/dem-san-nho.webp), url(https://02hy9hamro1ff2un.public.blob.vercel-storage.com/after/dem-troi-nho.webp);
     background-size: 600px auto;
   }
 

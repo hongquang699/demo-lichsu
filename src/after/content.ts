@@ -1,7 +1,7 @@
-import rows from '../../db/after-phan.db';
+import rows from './after-phan.json';
 
-/* ---------- Nội dung trang, lấy từ db/after-phan.db ----------
-   Sửa chữ, ảnh, thêm truyện: mở file đó bằng DB Browser for SQLite, không cần sửa code. Cách làm ghi trong README. */
+/* ---------- Nội dung trang, lấy từ after-phan.json ----------
+   Sửa chữ, ảnh, thêm truyện: sửa file đó, không cần sửa code. Ảnh nằm trên Vercel Blob, cột img ghi link ảnh. Cách làm ghi trong README. */
 
 export type Photo = (typeof rows.film)[number];
 export type Gift = (typeof rows.gifts)[number];

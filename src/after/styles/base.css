@@ -93,7 +93,7 @@
   z-index: 1;
   inset: -1px 0 auto;
   height: 26px;
-  background: url(/after/mep-giay.svg) repeat-x; /* tô sẵn màu mảng kế bên: dùng mask thì lật sách bị nặng */
+  background: url(https://02hy9hamro1ff2un.public.blob.vercel-storage.com/after/mep-giay.svg) repeat-x; /* tô sẵn màu mảng kế bên: dùng mask thì lật sách bị nặng */
   pointer-events: none;
 }
 

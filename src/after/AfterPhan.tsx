@@ -14,7 +14,7 @@ import { useFilmScroll } from './useFilmScroll';
 import './after.css';
 
 /* ---------- Trang "After Phan" ----------
-   Chữ và ảnh lấy từ file db/after-phan.db, xem content.ts. */
+   Chữ lấy từ after-phan.json, ảnh trên Vercel Blob, xem content.ts. */
 
 const COUPLET = ['Khi ta ở chỉ là nơi đất ở', 'Khi ta đi đất bỗng hoá tâm hồn'];
 

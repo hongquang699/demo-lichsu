@@ -1,5 +1,5 @@
-/** Đường dẫn ảnh trong public/after. */
-export const art = (name: string) => `/after/${name}`;
+/** Ảnh trang trí, nằm trên Vercel Blob (kho after-phan-db, thư mục after). CSS ghi thẳng link này. */
+export const art = (name: string) => `https://02hy9hamro1ff2un.public.blob.vercel-storage.com/after/${name}`;
 
 /** Máy yếu (điện thoại, ít nhân, ít RAM) hoặc người xem tắt chuyển động: không có hoa rơi, giấy lật phẳng. */
 const nav = navigator as Navigator & { deviceMemory?: number };

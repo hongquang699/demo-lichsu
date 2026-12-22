@@ -9,8 +9,8 @@
   padding: 0 clamp(20px, 8vw, 150px) calc(var(--art) * 0.33);
   /* Ban ngày: cổng trường với những con đường toả đi muôn nẻo, phía trên là mây và tán phượng */
   background:
-    url(/after/ngay-san.webp) 50% 100% / var(--art) auto no-repeat,
-    url(/after/ngay-troi.webp) 50% 0 / var(--art) auto no-repeat,
+    url(https://02hy9hamro1ff2un.public.blob.vercel-storage.com/after/ngay-san.webp) 50% 100% / var(--art) auto no-repeat,
+    url(https://02hy9hamro1ff2un.public.blob.vercel-storage.com/after/ngay-troi.webp) 50% 0 / var(--art) auto no-repeat,
     var(--ap-wall);
   color: var(--ap-ink);
 }
@@ -53,7 +53,7 @@
   flex-direction: column;
   align-items: center;
   padding: 0.75em 0 0.8em;
-  background: url(/after/giay-cu.webp) 0 0 / 100% 100%;
+  background: url(https://02hy9hamro1ff2un.public.blob.vercel-storage.com/after/giay-cu.webp) 0 0 / 100% 100%;
   transform: translateY(100%);
 }
 
@@ -66,7 +66,7 @@
   left: -0.645em;
   width: var(--rod);
   height: 0.82em;
-  background: url(/after/truc-cuon.webp) 0 0 / 100% 100%;
+  background: url(https://02hy9hamro1ff2un.public.blob.vercel-storage.com/after/truc-cuon.webp) 0 0 / 100% 100%;
   pointer-events: none;
 }
 
@@ -78,7 +78,7 @@
   left: -0.645em;
   width: 0.56em;
   height: 2.49em;
-  background: url(/after/tua-rua.webp) 0 0 / 100% 100%;
+  background: url(https://02hy9hamro1ff2un.public.blob.vercel-storage.com/after/tua-rua.webp) 0 0 / 100% 100%;
   transform-origin: 50% 0;
   pointer-events: none;
 }
@@ -147,7 +147,7 @@
   left: -0.645em;
   width: var(--rod);
   height: 0.82em;
-  background: url(/after/truc-cuon.webp) 0 0 / 100% 100%;
+  background: url(https://02hy9hamro1ff2un.public.blob.vercel-storage.com/after/truc-cuon.webp) 0 0 / 100% 100%;
 }
 
 /* Vân giấy chạy trên thân trục để thấy trục đang lăn, đứng yên thì ẩn */

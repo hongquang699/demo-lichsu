@@ -4,7 +4,7 @@
   --ph: max(var(--pw) / 0.94, 480px);
   --board: clamp(14px, 1.5vw, 22px); /* bìa cứng nhô ra ngoài ruột sách */
   --round: clamp(8px, 0.9vw, 14px); /* góc bìa đã mòn */
-  --leather: url(/after/da-nau.webp) 0 0 / 300px #704222;
+  --leather: url(https://02hy9hamro1ff2un.public.blob.vercel-storage.com/after/da-nau.webp) 0 0 / 300px #704222;
   width: calc(var(--pw) * 2);
   height: var(--ph);
   margin: 0 auto;

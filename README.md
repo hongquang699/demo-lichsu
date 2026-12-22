@@ -2,7 +2,7 @@
 
 ## Cần có
 
-- [Node.js](https://nodejs.org/) 22.13 trở lên (kèm npm). Gõ `node -v` để xem máy đang có bản nào. Bản cũ hơn sẽ báo lỗi `node:sqlite`, vì trang đọc file `.db` bằng SQLite có sẵn trong Node.
+- [Node.js](https://nodejs.org/) 18 trở lên (kèm npm). Gõ `node -v` để xem máy đang có bản nào.
 
 ## Chạy lần đầu trên một máy mới
 
@@ -45,13 +45,20 @@ Kết quả nằm trong thư mục `dist/`, xem thử tại http://localhost:417
 
 ## Nội dung trang After Phan
 
-Toàn bộ chữ và ảnh nằm trong một file: `db/after-phan.db`. Sửa bằng [DB Browser for SQLite](https://sqlitebrowser.org/), bấm **Write Changes** để lưu. Đang chạy `npm run dev` thì trang tự tải lại; bản chính thức thì chạy lại `npm run build`.
+Chữ nằm trong file [src/after/after-phan.json](src/after/after-phan.json). Mọi ảnh của trang nằm trên Vercel Blob (team Codeprooj, kho `after-phan-db`): ảnh nội dung ở thư mục `anh`, ảnh trang trí (cây, mây, nền…) ở thư mục `after`. File JSON và CSS ghi thẳng link ảnh. Sửa file JSON xong thì `npm run dev` tự tải lại; bản chính thức thì chạy lại `npm run build`.
 
-| Bảng | Nội dung |
+| Mục | Nội dung |
 | --- | --- |
-| `sections` | Tiêu đề và lời dẫn từng mục, mỗi lần xuống dòng là một đoạn. Không đổi cột `id` |
-| `links` | Danh sách hội nhóm, `url` để trống thì chỉ hiện chữ |
-| `film_photos` | Ảnh ba cuộn phim: `roll` 1 họp khóa, 2 kết nối, 3 ngày trở về. Mỗi cuộn nên có ít nhất 5 ảnh |
+| `sections` | Tiêu đề và lời dẫn từng mục, `\n` là xuống đoạn. Không đổi `id` |
+| `links` | Danh sách hội nhóm, `url` để `null` thì chỉ hiện chữ |
+| `film` | Ảnh ba cuộn phim: `roll` 1 họp khóa, 2 kết nối, 3 ngày trở về. Mỗi cuộn nên có ít nhất 5 ảnh |
 | `gifts` | Sổ vàng |
-| `stories`, `story_pages` | Người kể và từng trang sách, mỗi trang nên dưới 70 chữ |
-| `images` | Ảnh. `path` phải bắt đầu bằng `/after/`, các bảng trên ghi đúng `path` này ở cột `img` |
+| `pages` | Từng trang sách. Các trang liền nhau cùng `story` là một truyện; `name`, `klass` là người kể. Mỗi trang nên dưới 70 chữ |
+
+Thêm hoặc thay ảnh:
+
+1. Vào kho `after-phan-db` trên Vercel, mở thư mục `anh`, bấm **Upload**, chọn ảnh (nên là `.webp`, rộng khoảng 900px).
+2. Mở **Advanced Options**, tắt **Add random suffix**, đặt **Cache-Control Max-Age** là `3600`. Tải lên trùng tên là thay ảnh cũ, khoảng một giờ sau mọi người mới thấy ảnh mới.
+3. Bấm **Copy URL** ở ảnh vừa tải, dán vào `img` trong file JSON.
+
+Ảnh trang trí thay cách tương tự trong thư mục `after`, giữ đúng tên file cũ thì không phải sửa code.

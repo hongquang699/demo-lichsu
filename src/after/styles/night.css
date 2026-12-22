@@ -4,8 +4,8 @@
   padding: calc(var(--art) * 0.165) var(--ap-gutter) calc(var(--art) * 0.25);
   /* Sân trường đêm: dãy nhà sáng đèn dưới chân, trăng và tán phượng phía trên */
   background:
-    url(/after/dem-san.webp) 50% 100% / var(--art) auto no-repeat,
-    url(/after/dem-troi.webp) 50% 0 / var(--art) auto no-repeat,
+    url(https://02hy9hamro1ff2un.public.blob.vercel-storage.com/after/dem-san.webp) 50% 100% / var(--art) auto no-repeat,
+    url(https://02hy9hamro1ff2un.public.blob.vercel-storage.com/after/dem-troi.webp) 50% 0 / var(--art) auto no-repeat,
     var(--ap-ink);
   color: var(--ap-paper);
 }
